@@ -276,24 +276,95 @@ if (navToggle && navLinks) {
   });
 }
 
-const revealItems = document.querySelectorAll("[data-reveal]");
+function updateHeaderScrollState() {
+  document.body.classList.toggle("header-scrolled", window.scrollY > 18);
+}
 
-if ("IntersectionObserver" in window && revealItems.length > 0) {
+if (siteHeader) {
+  updateHeaderScrollState();
+  window.addEventListener("scroll", updateHeaderScrollState, { passive: true });
+}
+
+function prepareMotionElements() {
+  const motionSelectors = [
+    ".landing-copy > *",
+    ".landing-team",
+    ".landing-side > *",
+    ".landing-about-panel > *",
+    ".page-intro-copy > *",
+    ".page-intro-visual",
+    ".spotlight",
+    ".section-heading",
+    ".service-card",
+    ".feature-card",
+    ".portfolio-card",
+    ".blog-card",
+    ".info-card",
+    ".testimonial-card",
+    ".value-card",
+    ".strip-card",
+    ".timeline",
+    ".contact-form",
+    ".map-card",
+    ".home-impact-intro",
+    ".home-impact-item",
+    ".home-delivery-copy",
+    ".home-delivery-list li",
+    ".home-delivery-visual",
+    ".page-actions",
+    ".footer-newsletter",
+    ".footer-wrap",
+  ];
+
+  document.querySelectorAll(motionSelectors.join(",")).forEach((element, index) => {
+    if (!element.hasAttribute("data-reveal")) {
+      element.setAttribute("data-reveal", "lift");
+    }
+
+    const delay = Math.min(index % 7, 6) * 55;
+    element.style.setProperty("--reveal-delay", `${delay}ms`);
+  });
+}
+
+prepareMotionElements();
+
+const revealItems = document.querySelectorAll("[data-reveal]");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+requestAnimationFrame(() => {
+  document.body.classList.add("motion-ready");
+});
+
+function finishReveal(item) {
+  const delayValue = item.style.getPropertyValue("--reveal-delay") || "0ms";
+  const delay = Number.parseFloat(delayValue) || 0;
+  window.setTimeout(() => item.classList.add("reveal-complete"), 980 + delay);
+}
+
+if (prefersReducedMotion) {
+  revealItems.forEach((item) => {
+    item.classList.add("revealed", "reveal-complete");
+  });
+} else if ("IntersectionObserver" in window && revealItems.length > 0) {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("revealed");
+          finishReveal(entry.target);
           observer.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.16 }
+    { rootMargin: "0px 0px -10% 0px", threshold: 0.12 }
   );
 
   revealItems.forEach((item) => observer.observe(item));
 } else {
-  revealItems.forEach((item) => item.classList.add("revealed"));
+  revealItems.forEach((item) => {
+    item.classList.add("revealed");
+    finishReveal(item);
+  });
 }
 
 const contactForm = document.querySelector("[data-contact-form]");
