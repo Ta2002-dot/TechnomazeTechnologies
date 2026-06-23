@@ -141,6 +141,7 @@ function applyTheme(theme = getPreferredTheme()) {
 
 document.addEventListener("DOMContentLoaded", () => {
   applyTheme();
+  createCookieConsent();
 
   document.querySelectorAll(".theme-toggle").forEach((button) => {
     button.addEventListener("click", () => {
@@ -246,9 +247,53 @@ if (siteFooter) {
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>&copy; ${new Date().getFullYear()} Technomaze Technologies. Connecting the world one innovation at a time</p>
+      <p>&copy; All Copyright ${new Date().getFullYear()} by Technomaze Technologies. All rights reserved.</p>
+      <nav class="footer-legal-links" aria-label="Legal links">
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
     </div>
   `;
+}
+
+const COOKIE_STORAGE_KEY = "tm-cookie-consent";
+
+function createCookieConsent() {
+  if (localStorage.getItem(COOKIE_STORAGE_KEY) || document.querySelector(".cookie-consent")) {
+    return;
+  }
+
+  const consent = document.createElement("aside");
+  consent.className = "cookie-consent";
+  consent.setAttribute("aria-label", "Cookie consent");
+  consent.innerHTML = `
+    <div class="cookie-consent-copy">
+      <span class="cookie-kicker">Privacy Notice</span>
+      <h2>We use cookies to improve your experience.</h2>
+      <p>
+        Technomaze Technologies uses essential cookies for site preferences and optional cookies to
+        understand how visitors use the website.
+      </p>
+    </div>
+    <div class="cookie-consent-actions">
+      <button class="button-secondary cookie-choice" type="button" data-cookie-choice="essential">Essential only</button>
+      <button class="button cookie-choice" type="button" data-cookie-choice="accepted">Accept all</button>
+    </div>
+  `;
+
+  document.body.appendChild(consent);
+
+  requestAnimationFrame(() => {
+    consent.classList.add("is-visible");
+  });
+
+  consent.querySelectorAll(".cookie-choice").forEach((button) => {
+    button.addEventListener("click", () => {
+      localStorage.setItem(COOKIE_STORAGE_KEY, button.dataset.cookieChoice || "accepted");
+      consent.classList.remove("is-visible");
+      window.setTimeout(() => consent.remove(), 360);
+    });
+  });
 }
 
 function openBrochureDownload() {
