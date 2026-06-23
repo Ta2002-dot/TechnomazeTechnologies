@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Custom Software Illustration</title>
+  <desc id="desc">Interconnected modules and a gear representing tailored software systems.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" x2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="760" fill="url(#bg)"/>
+  <circle cx="1030" cy="140" r="170" fill="#22d3ee" opacity="0.12"/>
+  <circle cx="170" cy="620" r="180" fill="#4ade80" opacity="0.12"/>
+  <rect x="250" y="186" width="250" height="170" rx="20" fill="#0f172a" stroke="url(#box)" stroke-width="3"/>
+  <rect x="540" y="186" width="250" height="170" rx="20" fill="#0f172a" stroke="url(#box)" stroke-width="3"/>
+  <rect x="395" y="406" width="250" height="170" rx="20" fill="#0f172a" stroke="url(#box)" stroke-width="3"/>
+  <path d="M500 270h40M790 270h50M520 356l74 46M670 356l-74 46" stroke="#67e8f9" stroke-linecap="round" stroke-width="10"/>
+  <g transform="translate(840 430)">
+    <circle cx="0" cy="0" r="92" fill="#0f172a" stroke="#86efac" stroke-width="8"/>
+    <circle cx="0" cy="0" r="36" fill="#22d3ee" opacity="0.7"/>
+    <rect x="-12" y="-132" width="24" height="34" rx="8" fill="#86efac"/>
+    <rect x="-12" y="98" width="24" height="34" rx="8" fill="#86efac"/>
+    <rect x="-132" y="-12" width="34" height="24" rx="8" fill="#86efac"/>
+    <rect x="98" y="-12" width="34" height="24" rx="8" fill="#86efac"/>
+    <rect x="-96" y="-96" width="26" height="26" rx="8" fill="#86efac"/>
+    <rect x="70" y="-96" width="26" height="26" rx="8" fill="#86efac"/>
+    <rect x="-96" y="70" width="26" height="26" rx="8" fill="#86efac"/>
+    <rect x="70" y="70" width="26" height="26" rx="8" fill="#86efac"/>
+  </g>
+</svg>

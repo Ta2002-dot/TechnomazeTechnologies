@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Technomaze Technologies Brochure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      body {
+        background: #f5f8ff;
+      }
+      .brochure {
+        width: min(1100px, calc(100% - 2rem));
+        margin: 2rem auto 4rem;
+        display: grid;
+        gap: 1.5rem;
+      }
+      .brochure-cover,
+      .brochure-section {
+        background: white;
+        border: 1px solid rgba(215, 224, 236, 0.9);
+        border-radius: 28px;
+        box-shadow: 0 18px 50px rgba(7, 22, 50, 0.1);
+        padding: 2rem;
+      }
+      .brochure-cover {
+        background:
+          radial-gradient(circle at top right, rgba(189, 213, 255, 0.6), transparent 18rem),
+          linear-gradient(135deg, rgba(255, 241, 243, 0.9), rgba(241, 247, 255, 0.82)),
+          rgba(255, 255, 255, 0.9);
+      }
+      .brochure-grid,
+      .brochure-gallery,
+      .brochure-services {
+        display: grid;
+        gap: 1rem;
+      }
+      .brochure-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+      }
+      .brochure-gallery {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .brochure-gallery img,
+      .brochure-grid img {
+        width: 100%;
+        border-radius: 22px;
+        object-fit: cover;
+        min-height: 220px;
+      }
+      .brochure-services {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .brochure-service {
+        padding: 1.2rem;
+        border-radius: 22px;
+        background: rgba(244, 247, 251, 0.9);
+        border: 1px solid rgba(215, 224, 236, 0.9);
+      }
+      .brochure-actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+      }
+      @media print {
+        .brochure-actions {
+          display: none;
+        }
+      }
+      @media (max-width: 760px) {
+        .brochure-grid,
+        .brochure-gallery,
+        .brochure-services {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body class="landing-design">
+    <main class="brochure">
+      <section class="brochure-cover">
+        <div class="brochure-grid">
+          <div>
+            <img src="assets/technomaze-logo-wide.png" alt="Technomaze Technologies logo" style="width: 90px; min-height: 0; margin-bottom: 1rem;" />
+            <p class="eyebrow">Company Brochure</p>
+            <h1>Technomaze Technologies</h1>
+            <p class="lead">Connecting the world one innovation at a time</p>
+            <p>
+              Technomaze Technologies is an innovative IT company that provides modern technology
+              solutions to businesses, organizations, startups, schools, and enterprises.
+            </p>
+            <div class="brochure-actions">
+              <button class="button" onclick="window.print()">Print / Save PDF</button>
+              <a class="button-secondary" href="index.html">Back to Website</a>
+            </div>
+          </div>
+          <img src="assets/IT consulting.jpg" alt="Technomaze design and innovation showcase" />
+        </div>
+      </section>
+
+      <section class="brochure-section">
+        <p class="eyebrow">Company Overview</p>
+        <h2>Mission, vision, and value</h2>
+        <p>
+          Mission: To deliver innovative and reliable technology solutions that empower businesses
+          and organizations to thrive in a digital world.
+        </p>
+        <p>
+          Vision: To become a leading technology company known for creating impactful and scalable
+          digital innovations.
+        </p>
+        <p>
+          Core Values: Innovation, Integrity, Reliability, Customer Success, and Continuous Improvement.
+        </p>
+      </section>
+
+      <section class="brochure-section">
+        <p class="eyebrow">Services</p>
+        <h2>Technology capabilities</h2>
+        <div class="brochure-services">
+          <div class="brochure-service"><strong>Web Development</strong><p>Responsive, modern, SEO-optimized websites for businesses and organizations.</p></div>
+          <div class="brochure-service"><strong>Custom Software Development</strong><p>Tailored software systems including school management, inventory, accounting, and automation platforms.</p></div>
+          <div class="brochure-service"><strong>Mobile App Development</strong><p>High-performance Android and iOS mobile applications.</p></div>
+          <div class="brochure-service"><strong>IT Consulting</strong><p>Digital strategy, infrastructure guidance, and transformation planning.</p></div>
+          <div class="brochure-service"><strong>Cloud Solutions</strong><p>Hosting, deployment, and scalability solutions.</p></div>
+          <div class="brochure-service"><strong>Cybersecurity Solutions</strong><p>Security assessments, protection, and infrastructure hardening.</p></div>
+        </div>
+      </section>
+
+      <section class="brochure-section">
+        <p class="eyebrow">Visual Highlights</p>
+        <h2>Selected imagery from Technomaze Technologies</h2>
+        <div class="brochure-gallery">
+          <img src="assets/tech desk.jpg" alt="Web app development" />
+          <img src="assets/custom software development.jpeg" alt="Custom software development" />
+          <img src="assets/tech desk.jpg" alt="Mobile app development" />
+          <img src="assets/tech desk.jpg" alt="Mobile application services" />
+          <img src="assets/work desk.jpg" alt="Hosting services" />
+          <img src="assets/Network Infrastructure Setup.jpeg" alt="Network infrastructure setup" />
+        </div>
+      </section>
+
+      <section class="brochure-section">
+        <p class="eyebrow">Contact</p>
+        <h2>Reach Technomaze Technologies</h2>
+        <p>Email: technomazetech@gmail.com</p>
+        <p>Website Email: info@technomazetechnologies.tech</p>
+        <p>Phone / WhatsApp: +263 713 024 678</p>
+        <p>Office Address: Zimpost Building First Floor Office 112s</p>
+        <p>Facebook: https://www.facebook.com/profile.php?id=100095517394911</p>
+        <p>Instagram: https://www.instagram.com/technomazetechnologies?igsh=MWt4MnBycWdrbWU2OQ==</p>
+      </section>
+    </main>
+  </body>
+</html>
