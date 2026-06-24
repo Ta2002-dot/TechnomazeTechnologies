@@ -6111,3 +6111,24 @@ body.landing-design.home-page .landing-hero {
     padding-top: 0.7rem !important;
   }
 }
+
+/* Keep the small hero status card clear of the main blue panel. */
+body.landing-design.home-page .hero-status-card {
+  right: auto !important;
+  left: clamp(1rem, 4vw, 3rem) !important;
+  bottom: clamp(7rem, 14vw, 10.5rem) !important;
+  width: min(11.5rem, 18vw) !important;
+  padding: 0.68rem 0.76rem !important;
+  overflow: hidden;
+}
+
+body.landing-design.home-page .hero-status-card strong {
+  font-size: 0.82rem !important;
+  line-height: 1.18 !important;
+}
+
+@media (max-width: 1120px) {
+  body.landing-design.home-page .hero-status-card {
+    display: none !important;
+  }
+}
