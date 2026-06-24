@@ -6100,3 +6100,14 @@ body.landing-design.home-page[data-theme="dark"] .home-delivery-list li {
     transform: none;
   }
 }
+
+/* Keep the homepage hero close to the floating header. */
+body.landing-design.home-page .landing-hero {
+  padding-top: clamp(0.65rem, 1.4vw, 1.2rem) !important;
+}
+
+@media (max-width: 760px) {
+  body.landing-design.home-page .landing-hero {
+    padding-top: 0.7rem !important;
+  }
+}
