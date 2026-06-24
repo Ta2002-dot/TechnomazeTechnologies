@@ -1,13 +1,13 @@
 const COMPANY = {
   name: "Technomaze Technologies",
-  email: "technomazetech@gmail.com",
-  displayEmail: "info@technomazetechnologies.tech",
+  email: "services@technomazetechnologies.co.zw",
+  displayEmail: "services@technomazetechnologies.co.zw",
   phoneDisplay: "+263 713 024 678",
   whatsapp: "https://wa.me/263713024678",
   facebook: "https://www.facebook.com/profile.php?id=100095517394911",
   instagram:
     "https://www.instagram.com/technomazetechnologies?igsh=MWt4MnBycWdrbWU2OQ==",
-  brochure: "brochure.html",
+  brochure: "assets/technomaze-brochure.pdf",
 };
 
 const chatbotAnswers = [
@@ -545,20 +545,37 @@ if (contactForm && statusMessage) {
     event.preventDefault();
 
     const formData = new FormData(contactForm);
-    const subject = `Website Inquiry - ${formData.get("service") || "General Inquiry"}`;
+    const inquiryService = formData.get("service") || "General Inquiry";
+    const senderName = formData.get("name") || "";
+    const senderEmail = formData.get("email") || "";
+    const senderPhone = formData.get("phone") || "";
+    const projectMessage = formData.get("message") || "";
+    const subject = `Technomaze Service Inquiry - ${inquiryService}`;
     const body = [
-      `Name: ${formData.get("name") || ""}`,
-      `Email: ${formData.get("email") || ""}`,
-      `Phone: ${formData.get("phone") || ""}`,
-      `Service: ${formData.get("service") || ""}`,
+      "Hello Technomaze Technologies Team,",
+      "",
+      "I would like to request a consultation for the following service:",
+      "",
+      `Selected Service: ${inquiryService}`,
+      "",
+      "Client Details",
+      `Full Name: ${senderName}`,
+      `Email Address: ${senderEmail}`,
+      `Phone Number: ${senderPhone || "Not provided"}`,
       "",
       "Project Details:",
-      `${formData.get("message") || ""}`,
+      projectMessage,
+      "",
+      "Preferred Next Step:",
+      "Please contact me so we can discuss the best solution, timeline, and quotation.",
+      "",
+      "Kind regards,",
+      senderName,
     ].join("\n");
 
     window.location.href = buildMailtoLink(subject, body);
     statusMessage.textContent =
-      "Your email draft has been prepared for technomazetech@gmail.com with the inquiry details.";
+      `Your email draft has been prepared for ${COMPANY.displayEmail} with the inquiry details.`;
   });
 }
 
@@ -572,7 +589,15 @@ if (newsletterForm) {
     }
     openBrochureDownload();
     const subject = "Brochure Subscription Request";
-    const body = `Please add this subscriber and share the Technomaze Technologies brochure.\n\nSubscriber Email: ${email}`;
+    const body = [
+      "Hello Technomaze Technologies Team,",
+      "",
+      "Please add this email address to the Technomaze Technologies updates list.",
+      "",
+      `Subscriber Email: ${email}`,
+      "",
+      "The brochure PDF download was also requested from the website.",
+    ].join("\n");
     window.location.href = buildMailtoLink(subject, body);
   });
 }
