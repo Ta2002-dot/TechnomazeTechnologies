@@ -5307,3 +5307,55 @@ body.landing-design .footer-bottom {
     width: 100%;
   }
 }
+
+/* Polished visible legal strip */
+body.landing-design .footer-bottom {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1.25rem !important;
+  width: min(100% - 2rem, 1240px) !important;
+  max-width: min(100% - 2rem, 1240px) !important;
+  min-height: 4.35rem;
+  margin: 1.35rem auto 0 !important;
+  padding: 1.1rem clamp(1.15rem, 2vw, 1.6rem) !important;
+  padding-right: clamp(6.4rem, 8vw, 7.6rem) !important;
+  border: 1px solid rgba(8, 66, 140, 0.18) !important;
+  border-bottom: 0 !important;
+  border-radius: 1.25rem 1.25rem 0 0 !important;
+  background:
+    radial-gradient(circle at 94% 24%, rgba(93, 168, 255, 0.18), transparent 18rem),
+    linear-gradient(135deg, #061426, #081b36) !important;
+  box-shadow: 0 -18px 48px rgba(8, 66, 140, 0.13) !important;
+}
+
+body.landing-design .footer-bottom p {
+  color: rgba(242, 246, 255, 0.84) !important;
+  font-size: clamp(0.9rem, 1.25vw, 1rem);
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+body.landing-design .footer .footer-legal-links a {
+  color: rgba(242, 246, 255, 0.88) !important;
+  font-size: clamp(0.9rem, 1.15vw, 1rem);
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+body.landing-design .footer .footer-legal-links a:hover {
+  color: #ffffff !important;
+  text-shadow: 0 0 18px rgba(93, 168, 255, 0.55) !important;
+}
+
+@media (max-width: 760px) {
+  body.landing-design .footer-bottom {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+    width: calc(100vw - 1rem) !important;
+    max-width: calc(100vw - 1rem) !important;
+    min-height: auto;
+    padding: 1rem !important;
+    padding-bottom: 5rem !important;
+  }
+}
