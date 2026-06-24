@@ -141,6 +141,8 @@ function applyTheme(theme = getPreferredTheme()) {
 
 document.addEventListener("DOMContentLoaded", () => {
   applyTheme();
+  createPageLoader();
+  createScrollProgress();
   createCookieConsent();
 
   document.querySelectorAll(".theme-toggle").forEach((button) => {
@@ -303,6 +305,61 @@ function openBrochureDownload() {
   brochureLink.click();
 }
 
+function createPageLoader() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  const loader = document.createElement("div");
+  loader.className = "page-loader";
+  loader.setAttribute("role", "status");
+  loader.setAttribute("aria-live", "polite");
+  loader.innerHTML = `
+    <div class="page-loader-card">
+      <div class="page-loader-mark">
+        <img src="assets/technomaze-mark.png" alt="" aria-hidden="true" />
+      </div>
+      <div>
+        <strong>Technomaze Technologies</strong>
+        <span>Loading digital experience</span>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(loader);
+  document.body.classList.add("page-is-loading");
+
+  requestAnimationFrame(() => {
+    loader.classList.add("is-visible");
+  });
+
+  const hideLoader = () => {
+    loader.classList.remove("is-visible");
+    document.body.classList.remove("page-is-loading");
+    document.body.classList.add("page-loaded");
+    window.setTimeout(() => loader.remove(), 520);
+  };
+
+  window.setTimeout(hideLoader, 950);
+}
+
+let scrollProgressBar;
+
+function createScrollProgress() {
+  if (document.querySelector(".scroll-progress")) {
+    scrollProgressBar = document.querySelector(".scroll-progress span");
+    return;
+  }
+
+  const progress = document.createElement("div");
+  progress.className = "scroll-progress";
+  progress.setAttribute("aria-hidden", "true");
+  progress.innerHTML = "<span></span>";
+  document.body.appendChild(progress);
+  scrollProgressBar = progress.querySelector("span");
+  updateHeaderScrollState();
+}
+
 const navToggle = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector(".nav-links");
 
@@ -323,6 +380,12 @@ if (navToggle && navLinks) {
 
 function updateHeaderScrollState() {
   document.body.classList.toggle("header-scrolled", window.scrollY > 18);
+
+  if (scrollProgressBar) {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
+    scrollProgressBar.style.transform = `scaleX(${progress})`;
+  }
 }
 
 if (siteHeader) {
