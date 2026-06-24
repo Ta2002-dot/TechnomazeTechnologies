@@ -141,7 +141,6 @@ function applyTheme(theme = getPreferredTheme()) {
 
 document.addEventListener("DOMContentLoaded", () => {
   applyTheme();
-  createPageLoader();
   createScrollProgress();
   createPointerTracer();
   createCookieConsent();
@@ -304,44 +303,6 @@ function openBrochureDownload() {
   brochureLink.href = COMPANY.brochure;
   brochureLink.download = "";
   brochureLink.click();
-}
-
-function createPageLoader() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return;
-  }
-
-  const loader = document.createElement("div");
-  loader.className = "page-loader";
-  loader.setAttribute("role", "status");
-  loader.setAttribute("aria-live", "polite");
-  loader.innerHTML = `
-    <div class="page-loader-card">
-      <div class="page-loader-mark">
-        <img src="assets/technomaze-mark.png" alt="" aria-hidden="true" />
-      </div>
-      <div>
-        <strong>Technomaze Technologies</strong>
-        <span>Loading digital experience</span>
-      </div>
-    </div>
-  `;
-
-  document.body.appendChild(loader);
-  document.body.classList.add("page-is-loading");
-
-  requestAnimationFrame(() => {
-    loader.classList.add("is-visible");
-  });
-
-  const hideLoader = () => {
-    loader.classList.remove("is-visible");
-    document.body.classList.remove("page-is-loading");
-    document.body.classList.add("page-loaded");
-    window.setTimeout(() => loader.remove(), 520);
-  };
-
-  window.setTimeout(hideLoader, 950);
 }
 
 let scrollProgressBar;
