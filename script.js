@@ -143,6 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
   applyTheme();
   createPageLoader();
   createScrollProgress();
+  createPointerTracer();
   createCookieConsent();
 
   document.querySelectorAll(".theme-toggle").forEach((button) => {
@@ -358,6 +359,67 @@ function createScrollProgress() {
   document.body.appendChild(progress);
   scrollProgressBar = progress.querySelector("span");
   updateHeaderScrollState();
+}
+
+function createPointerTracer() {
+  const canUseTracer =
+    window.matchMedia("(pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!canUseTracer || document.querySelector(".pointer-tracer")) {
+    return;
+  }
+
+  const tracer = document.createElement("div");
+  tracer.className = "pointer-tracer";
+  tracer.setAttribute("aria-hidden", "true");
+  tracer.innerHTML = `
+    <span class="pointer-core"></span>
+    ${Array.from({ length: 7 }, () => '<span class="pointer-trail"></span>').join("")}
+  `;
+  document.body.appendChild(tracer);
+
+  const core = tracer.querySelector(".pointer-core");
+  const trails = Array.from(tracer.querySelectorAll(".pointer-trail"));
+  const points = trails.map(() => ({ x: window.innerWidth / 2, y: window.innerHeight / 2 }));
+  const target = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+  let rafId = 0;
+
+  function renderTracer() {
+    points.forEach((point, index) => {
+      const previous = index === 0 ? target : points[index - 1];
+      const speed = 0.24 - index * 0.018;
+      point.x += (previous.x - point.x) * speed;
+      point.y += (previous.y - point.y) * speed;
+      trails[index].style.transform = `translate3d(${point.x}px, ${point.y}px, 0)`;
+    });
+
+    core.style.transform = `translate3d(${target.x}px, ${target.y}px, 0)`;
+    rafId = requestAnimationFrame(renderTracer);
+  }
+
+  window.addEventListener(
+    "pointermove",
+    (event) => {
+      if (event.pointerType && event.pointerType !== "mouse") {
+        return;
+      }
+
+      target.x = event.clientX;
+      target.y = event.clientY;
+      tracer.classList.add("is-active");
+
+      if (!rafId) {
+        rafId = requestAnimationFrame(renderTracer);
+      }
+    },
+    { passive: true }
+  );
+
+  window.addEventListener("pointerdown", () => tracer.classList.add("is-pressing"), { passive: true });
+  window.addEventListener("pointerup", () => tracer.classList.remove("is-pressing"), { passive: true });
+  document.addEventListener("mouseleave", () => tracer.classList.remove("is-active"));
+  document.addEventListener("mouseenter", () => tracer.classList.add("is-active"));
 }
 
 const navToggle = document.querySelector(".nav-toggle");
