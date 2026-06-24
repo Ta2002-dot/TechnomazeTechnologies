@@ -186,11 +186,11 @@ if (siteFooter) {
     <div class="container footer-panel">
       <div class="footer-newsletter">
         <div class="footer-newsletter-copy">
-          <p class="eyebrow">Stay Connected</p>
-          <h2>Build smarter digital systems with Technomaze.</h2>
+          <p class="eyebrow">Newsletter</p>
+          <h2>Stay updated with Technomaze Technologies.</h2>
           <p>
-            Get service updates, project highlights, security notes, and practical technology
-            insights from our team.
+            Subscribe for service updates, project highlights, technology insights, and important
+            announcements from our team.
           </p>
         </div>
         <form class="footer-newsletter-form" data-newsletter-form>
@@ -241,13 +241,9 @@ if (siteFooter) {
         </div>
       </div>
       <div class="footer-column">
-        <h3>Contact</h3>
-        <div class="footer-contact-list">
-          <span>${COMPANY.phoneDisplay}</span>
-          <span>${COMPANY.displayEmail}</span>
-          <span>Zimpost Building, First Floor Office 112s</span>
-        </div>
-        <a class="button footer-download" href="${COMPANY.brochure}" download>Download Brochure</a>
+        <h3>Brochure</h3>
+        <p class="footer-tagline">Download the Technomaze Technologies brochure with company overview, services, visuals, and contact details.</p>
+        <a class="button" href="${COMPANY.brochure}" download>Download Brochure</a>
       </div>
     </div>
     <div class="container footer-bottom">

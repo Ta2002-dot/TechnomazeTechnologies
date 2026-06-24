@@ -5149,3 +5149,161 @@ body.landing-design .footer .footer-legal-links a {
     border-radius: 0;
   }
 }
+
+/* Restore light rounded footer cards from the original design */
+body.landing-design .footer,
+body.landing-design.home-page .footer,
+body.landing-design:not([data-theme="dark"]) .footer {
+  padding: 0.65rem 0 2rem !important;
+  background: #f5f8fd !important;
+  color: #151515 !important;
+}
+
+body.landing-design.home-page .footer {
+  background: #fdfdfd !important;
+}
+
+body.landing-design .footer::before {
+  content: none !important;
+}
+
+body.landing-design .footer-newsletter,
+body.landing-design .footer-wrap.footer-grid {
+  border: var(--tm-frame-border) !important;
+  border-radius: var(--tm-radius-panel) !important;
+  background:
+    radial-gradient(circle at 95% 8%, rgba(8, 66, 140, 0.16), transparent 30%),
+    radial-gradient(circle at 8% 88%, rgba(93, 168, 255, 0.14), transparent 26%),
+    linear-gradient(132deg, rgba(255, 255, 255, 0.98), rgba(238, 245, 252, 0.94)) !important;
+  box-shadow: var(--tm-elev-2) !important;
+  backdrop-filter: none !important;
+}
+
+body.landing-design .footer-newsletter {
+  padding: clamp(1.5rem, 3vw, 2.3rem) !important;
+  color: #17304d !important;
+}
+
+body.landing-design .footer-newsletter .eyebrow {
+  background: rgba(8, 66, 140, 0.1) !important;
+  color: #08428c !important;
+}
+
+body.landing-design .footer-newsletter h2 {
+  max-width: 43rem;
+  margin: 0;
+  color: #151515 !important;
+  font-size: clamp(2rem, 3vw, 3.1rem);
+  line-height: 1.02;
+}
+
+body.landing-design .footer-newsletter p,
+body.landing-design .footer-tagline,
+body.landing-design .footer-stack a,
+body.landing-design .footer-contact-list span {
+  color: rgba(21, 21, 21, 0.64) !important;
+}
+
+body.landing-design .footer-newsletter-form {
+  width: min(100%, 34rem);
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+body.landing-design .footer-newsletter-form input {
+  border: 1px solid rgba(190, 206, 232, 0.8) !important;
+  border-radius: 1rem !important;
+  background: #ffffff !important;
+  color: #151515 !important;
+}
+
+body.landing-design .footer-newsletter-form input::placeholder {
+  color: rgba(21, 21, 21, 0.48);
+}
+
+body.landing-design .footer-newsletter-form .button,
+body.landing-design .footer-column .button {
+  background: linear-gradient(135deg, #52e61a, #37c900) !important;
+  color: #050505 !important;
+  box-shadow: 0 18px 38px rgba(63, 216, 21, 0.28) !important;
+}
+
+body.landing-design .footer-wrap.footer-grid {
+  grid-template-columns: minmax(0, 1.15fr) repeat(2, minmax(0, 0.75fr)) minmax(0, 0.95fr) !important;
+  gap: 1.6rem;
+  padding: clamp(1.5rem, 3vw, 2.3rem) !important;
+  margin-top: 1.35rem;
+}
+
+body.landing-design .footer-branding {
+  width: auto;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body.landing-design .footer .brand img {
+  width: min(13rem, 100%) !important;
+  max-height: 3.2rem !important;
+}
+
+body.landing-design .footer a,
+body.landing-design .footer h3,
+body.landing-design .footer strong {
+  color: #151515 !important;
+}
+
+body.landing-design .footer h3 {
+  padding-bottom: 0 !important;
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+  text-transform: none;
+}
+
+body.landing-design .footer h3::after {
+  content: none !important;
+}
+
+body.landing-design .footer-stack a,
+body.landing-design .footer-contact-list span {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+body.landing-design .footer-stack a:hover,
+body.landing-design .social-links a:hover {
+  color: #08428c !important;
+  text-shadow: none !important;
+}
+
+body.landing-design .social-icon-link {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0 !important;
+  background: #08428c !important;
+  color: #ffffff !important;
+}
+
+body.landing-design .footer-bottom {
+  background: transparent !important;
+}
+
+@media (max-width: 1080px) {
+  body.landing-design .footer-wrap.footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  body.landing-design .footer-wrap.footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  body.landing-design .footer-newsletter-form {
+    width: 100%;
+  }
+}
