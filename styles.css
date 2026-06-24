@@ -6137,3 +6137,422 @@ body.landing-design.home-page .hero-status-card strong {
 body.landing-design.home-page .hero-status-card {
   display: none !important;
 }
+
+/* Reference landing hero restore */
+body.landing-design.home-page {
+  background: #f5f8fd;
+}
+
+body.landing-design.home-page .page-shell,
+body.landing-design.home-page main,
+body.landing-design.home-page .landing-hero {
+  background: #f5f8fd !important;
+}
+
+body.landing-design.home-page .landing-hero {
+  padding: 0.65rem 0 0 !important;
+  margin: 0 !important;
+}
+
+body.landing-design.home-page .landing-hero-card {
+  width: min(1720px, calc(100vw - clamp(2rem, 9.6vw, 11.5rem))) !important;
+  max-width: min(1720px, calc(100vw - clamp(2rem, 9.6vw, 11.5rem))) !important;
+  min-height: clamp(45rem, 45.8vw, 54.8rem) !important;
+  margin: 0 auto !important;
+  padding:
+    clamp(5.9rem, 7.6vw, 7rem)
+    clamp(2.2rem, 2.8vw, 2.55rem)
+    0 !important;
+  grid-template-columns: minmax(20rem, 0.82fr) minmax(27rem, 1.24fr) minmax(20rem, 0.72fr) !important;
+  column-gap: clamp(1.4rem, 2vw, 2.1rem) !important;
+  border: 1.5px solid rgba(16, 24, 40, 0.9) !important;
+  border-radius: 2.55rem !important;
+  background:
+    radial-gradient(circle at 45% 55%, rgba(93, 168, 255, 0.08), transparent 20rem),
+    linear-gradient(90deg, rgba(8, 66, 140, 0.035) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(8, 66, 140, 0.028) 1px, transparent 1px),
+    #fdfdfd !important;
+  background-size: auto, 4.25rem 4.25rem, 4.25rem 4.25rem, auto;
+  box-shadow:
+    0 28px 86px rgba(8, 66, 140, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.94) inset !important;
+  overflow: hidden !important;
+}
+
+body.landing-design.home-page .landing-hero-card::before {
+  display: none !important;
+}
+
+body.landing-design.home-page .landing-hero-card::after {
+  left: 34% !important;
+  right: -1.8% !important;
+  bottom: -2.65rem !important;
+  height: 8.1rem !important;
+  background:
+    linear-gradient(100deg, rgba(10, 18, 32, 0) 0%, rgba(8, 66, 140, 0.2) 26%, rgba(2, 8, 18, 0.98) 54%, rgba(2, 8, 18, 0.98) 100%) !important;
+  clip-path: polygon(0 32%, 78% 32%, 100% 100%, 0 100%) !important;
+  z-index: 1 !important;
+}
+
+body.landing-design.home-page .landing-copy {
+  align-self: start !important;
+  min-height: 0 !important;
+  padding-top: clamp(1.1rem, 2.4vw, 2.6rem) !important;
+  z-index: 7 !important;
+}
+
+body.landing-design.home-page .landing-copy h1 {
+  max-width: 29rem !important;
+  color: #171717 !important;
+  font-size: clamp(4.2rem, 4.62vw, 5.5rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.03 !important;
+}
+
+body.landing-design.home-page .landing-copy h1 .motion-word {
+  display: inline-block;
+  color: transparent !important;
+  background: linear-gradient(100deg, #1f57c5 0%, #2487e5 58%, #20c0d5 100%) !important;
+  background-size: 190% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+
+body.landing-design.home-page .landing-copy p {
+  max-width: 25rem !important;
+  margin-top: 1.7rem !important;
+  color: rgba(20, 28, 39, 0.58) !important;
+  font-size: clamp(0.88rem, 0.86vw, 1rem) !important;
+  line-height: 1.45 !important;
+}
+
+body.landing-design.home-page .hero-actions {
+  margin-top: 1.55rem !important;
+  gap: 0.8rem !important;
+}
+
+body.landing-design.home-page .hero-actions .button,
+body.landing-design.home-page .hero-actions .button-secondary {
+  min-width: 9.35rem !important;
+  min-height: 3.1rem !important;
+  border-radius: 999px !important;
+}
+
+body.landing-design.home-page .hero-actions .button {
+  background: linear-gradient(135deg, #52e61a, #37c900) !important;
+  color: #051109 !important;
+  box-shadow: 0 22px 38px rgba(55, 201, 0, 0.28) !important;
+}
+
+body.landing-design.home-page .hero-actions .button-secondary {
+  background: #111923 !important;
+  color: #08428c !important;
+  box-shadow: 0 18px 34px rgba(6, 20, 38, 0.22) !important;
+}
+
+body.landing-design.home-page .hero-trust-pills,
+body.landing-design.home-page .hero-status-card,
+body.landing-design.home-page .hero-orbit {
+  display: none !important;
+}
+
+body.landing-design.home-page .landing-note {
+  position: absolute !important;
+  left: clamp(2.2rem, 2.8vw, 2.55rem) !important;
+  bottom: clamp(4.55rem, 5vw, 5.35rem) !important;
+  width: min(17rem, 22vw) !important;
+  margin: 0 !important;
+  padding: 1rem 1.05rem !important;
+  border: 1px solid rgba(8, 66, 140, 0.14) !important;
+  border-radius: 1rem !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: #071933 !important;
+  box-shadow: 0 20px 42px rgba(8, 66, 140, 0.09) !important;
+  z-index: 8 !important;
+}
+
+body.landing-design.home-page .landing-note span {
+  display: block;
+  color: #08428c !important;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+body.landing-design.home-page .landing-note strong {
+  display: block;
+  margin-top: 0.45rem;
+  color: #071933 !important;
+  font-size: clamp(0.7rem, 0.66vw, 0.8rem) !important;
+  line-height: 1.25 !important;
+}
+
+body.landing-design.home-page .landing-team {
+  left: 31% !important;
+  right: 23.2% !important;
+  bottom: -0.15rem !important;
+  z-index: 4 !important;
+  overflow: visible !important;
+}
+
+body.landing-design.home-page .landing-team::before {
+  left: 9% !important;
+  right: 5% !important;
+  bottom: 1.8rem !important;
+  height: 18rem !important;
+  background: radial-gradient(circle, rgba(8, 66, 140, 0.13), transparent 66%) !important;
+  filter: blur(20px) !important;
+  opacity: 0.52 !important;
+}
+
+body.landing-design.home-page .landing-team img {
+  width: min(45.5rem, 43.4vw) !important;
+  min-width: 36rem !important;
+  max-height: calc(100% - 0.4rem) !important;
+  filter: drop-shadow(0 28px 38px rgba(12, 20, 36, 0.16)) !important;
+}
+
+body.landing-design.home-page .tech-rock.rock-one {
+  left: -30% !important;
+  bottom: 1rem !important;
+  width: min(19rem, 17vw) !important;
+  height: 6.8rem !important;
+  opacity: 0.92 !important;
+  z-index: 5 !important;
+}
+
+body.landing-design.home-page .tech-rock.rock-two {
+  display: none !important;
+}
+
+body.landing-design.home-page .landing-side {
+  grid-column: 3 !important;
+  align-self: stretch !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: flex-end !important;
+  padding-top: clamp(2rem, 3.9vw, 4.35rem) !important;
+  z-index: 7 !important;
+  filter: none !important;
+}
+
+body.landing-design.home-page .side-copy {
+  width: min(18rem, 100%) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: center !important;
+}
+
+body.landing-design.home-page .side-copy p {
+  margin: 0 !important;
+  color: rgba(20, 20, 20, 0.72) !important;
+  font-size: clamp(0.82rem, 0.78vw, 0.95rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.08 !important;
+}
+
+body.landing-design.home-page .side-copy span {
+  display: block !important;
+  margin-top: 0.9rem !important;
+  color: #08428c !important;
+  font-size: 1.2rem !important;
+}
+
+body.landing-design.home-page .side-copy a {
+  display: inline-block !important;
+  margin-top: 0.9rem !important;
+  color: rgba(20, 20, 20, 0.18) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+}
+
+body.landing-design.home-page .side-image {
+  width: min(7.4rem, 8vw) !important;
+  aspect-ratio: 0.86 !important;
+  margin: 1.25rem 0 2.55rem !important;
+  border-radius: 1.1rem !important;
+  transform: none !important;
+  box-shadow: 0 18px 34px rgba(10, 24, 42, 0.24) !important;
+}
+
+body.landing-design.home-page .lime-card {
+  width: min(26rem, 100%) !important;
+  margin: 0 !important;
+  padding: clamp(2rem, 2.25vw, 2.45rem) !important;
+  border: 0 !important;
+  border-radius: 1.15rem !important;
+  background: linear-gradient(145deg, #0d4f9f 0%, #073572 100%) !important;
+  box-shadow: 0 26px 58px rgba(8, 66, 140, 0.24) !important;
+  color: #ffffff !important;
+}
+
+body.landing-design.home-page .lime-meta {
+  gap: 2.8rem !important;
+  color: #ffffff !important;
+}
+
+body.landing-design.home-page .lime-meta span {
+  color: #ffffff !important;
+  font-size: 0.66rem !important;
+}
+
+body.landing-design.home-page .lime-card h2 {
+  max-width: 21rem !important;
+  margin-top: 1.15rem !important;
+  color: #ffffff !important;
+  font-size: clamp(2.4rem, 2.95vw, 3.6rem) !important;
+  font-weight: 500 !important;
+  line-height: 0.98 !important;
+}
+
+body.landing-design.home-page .lime-card p {
+  max-width: 16.2rem !important;
+  margin-top: 1.05rem !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+  font-size: 0.78rem !important;
+  line-height: 1.35 !important;
+}
+
+body.landing-design.home-page .lime-card a {
+  float: right !important;
+  min-width: 7rem !important;
+  margin-top: -1.25rem !important;
+  background: #ffffff !important;
+  color: #08428c !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 1300px) {
+  body.landing-design.home-page .landing-hero-card {
+    width: min(100% - 2rem, 1180px) !important;
+    max-width: min(100% - 2rem, 1180px) !important;
+    grid-template-columns: minmax(18rem, 0.75fr) minmax(22rem, 1fr) minmax(18rem, 0.7fr) !important;
+  }
+
+  body.landing-design.home-page .landing-copy h1 {
+    font-size: clamp(3.7rem, 5.5vw, 4.6rem) !important;
+  }
+
+  body.landing-design.home-page .landing-team {
+    left: 29% !important;
+    right: 21% !important;
+  }
+
+  body.landing-design.home-page .landing-team img {
+    width: min(42rem, 48vw) !important;
+    min-width: 31rem !important;
+  }
+
+  body.landing-design.home-page .lime-card h2 {
+    font-size: clamp(2.05rem, 3.8vw, 3rem) !important;
+  }
+}
+
+@media (max-width: 1080px) {
+  body.landing-design.home-page .landing-hero {
+    padding-top: 5.4rem !important;
+  }
+
+  body.landing-design.home-page .landing-hero-card {
+    display: block !important;
+    width: min(100% - 1rem, 42rem) !important;
+    max-width: min(100% - 1rem, 42rem) !important;
+    min-height: auto !important;
+    padding: 2rem 1.1rem 1.1rem !important;
+    border-radius: 2rem !important;
+  }
+
+  body.landing-design.home-page .landing-copy {
+    padding-top: 0 !important;
+  }
+
+  body.landing-design.home-page .landing-copy h1 {
+    max-width: 20rem !important;
+    font-size: clamp(3rem, 11vw, 4.2rem) !important;
+  }
+
+  body.landing-design.home-page .landing-note {
+    position: static !important;
+    width: 100% !important;
+    margin-top: 1rem !important;
+  }
+
+  body.landing-design.home-page .landing-team {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin: 1.2rem -1.2rem 0 !important;
+  }
+
+  body.landing-design.home-page .landing-team img {
+    width: 112% !important;
+    min-width: 0 !important;
+  }
+
+  body.landing-design.home-page .tech-rock.rock-one {
+    left: 1rem !important;
+    width: 12rem !important;
+  }
+
+  body.landing-design.home-page .landing-side {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    align-items: stretch !important;
+    padding-top: 1rem !important;
+  }
+
+  body.landing-design.home-page .side-copy,
+  body.landing-design.home-page .side-image,
+  body.landing-design.home-page .lime-card {
+    width: 100% !important;
+  }
+
+  body.landing-design.home-page .side-image {
+    display: none !important;
+  }
+
+  body.landing-design.home-page .lime-card a {
+    float: none !important;
+    display: inline-flex !important;
+    margin-top: 1rem !important;
+  }
+}
+
+body.landing-design.home-page[data-theme="dark"],
+body.landing-design.home-page[data-theme="dark"] .page-shell,
+body.landing-design.home-page[data-theme="dark"] main,
+body.landing-design.home-page[data-theme="dark"] .landing-hero {
+  background: #061426 !important;
+}
+
+body.landing-design.home-page[data-theme="dark"] .landing-hero-card {
+  border-color: rgba(93, 168, 255, 0.24) !important;
+  background:
+    radial-gradient(circle at 45% 55%, rgba(93, 168, 255, 0.12), transparent 20rem),
+    linear-gradient(90deg, rgba(147, 197, 253, 0.035) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(147, 197, 253, 0.03) 1px, transparent 1px),
+    #07162d !important;
+  background-size: auto, 4.25rem 4.25rem, 4.25rem 4.25rem, auto;
+}
+
+body.landing-design.home-page[data-theme="dark"] .landing-copy h1,
+body.landing-design.home-page[data-theme="dark"] .side-copy p {
+  color: #f4f8ff !important;
+}
+
+body.landing-design.home-page[data-theme="dark"] .landing-copy p {
+  color: rgba(238, 246, 255, 0.72) !important;
+}
+
+body.landing-design.home-page[data-theme="dark"] .landing-note {
+  border-color: rgba(147, 197, 253, 0.2) !important;
+  background: rgba(8, 26, 52, 0.88) !important;
+}
+
+body.landing-design.home-page[data-theme="dark"] .landing-note strong {
+  color: #eef6ff !important;
+}
