@@ -1,13 +1,13 @@
 const COMPANY = {
   name: "Technomaze Technologies",
-  email: "services@technomazetechnologies.co.zw",
-  displayEmail: "services@technomazetechnologies.co.zw",
+  email: "technomazetech@gmail.com",
+  displayEmail: "info@technomazetechnologies.tech",
   phoneDisplay: "+263 713 024 678",
   whatsapp: "https://wa.me/263713024678",
   facebook: "https://www.facebook.com/profile.php?id=100095517394911",
   instagram:
     "https://www.instagram.com/technomazetechnologies?igsh=MWt4MnBycWdrbWU2OQ==",
-  brochure: "assets/technomaze-brochure.pdf",
+  brochure: "brochure.html",
 };
 
 const chatbotAnswers = [
@@ -141,6 +141,7 @@ function applyTheme(theme = getPreferredTheme()) {
 
 document.addEventListener("DOMContentLoaded", () => {
   applyTheme();
+  createPageLoader();
   createScrollProgress();
   createPointerTracer();
   createCookieConsent();
@@ -303,6 +304,44 @@ function openBrochureDownload() {
   brochureLink.href = COMPANY.brochure;
   brochureLink.download = "";
   brochureLink.click();
+}
+
+function createPageLoader() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  const loader = document.createElement("div");
+  loader.className = "page-loader";
+  loader.setAttribute("role", "status");
+  loader.setAttribute("aria-live", "polite");
+  loader.innerHTML = `
+    <div class="page-loader-card">
+      <div class="page-loader-mark">
+        <img src="assets/technomaze-mark.png" alt="" aria-hidden="true" />
+      </div>
+      <div>
+        <strong>Technomaze Technologies</strong>
+        <span>Loading digital experience</span>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(loader);
+  document.body.classList.add("page-is-loading");
+
+  requestAnimationFrame(() => {
+    loader.classList.add("is-visible");
+  });
+
+  const hideLoader = () => {
+    loader.classList.remove("is-visible");
+    document.body.classList.remove("page-is-loading");
+    document.body.classList.add("page-loaded");
+    window.setTimeout(() => loader.remove(), 520);
+  };
+
+  window.setTimeout(hideLoader, 950);
 }
 
 let scrollProgressBar;
@@ -506,37 +545,20 @@ if (contactForm && statusMessage) {
     event.preventDefault();
 
     const formData = new FormData(contactForm);
-    const inquiryService = formData.get("service") || "General Inquiry";
-    const senderName = formData.get("name") || "";
-    const senderEmail = formData.get("email") || "";
-    const senderPhone = formData.get("phone") || "";
-    const projectMessage = formData.get("message") || "";
-    const subject = `Technomaze Service Inquiry - ${inquiryService}`;
+    const subject = `Website Inquiry - ${formData.get("service") || "General Inquiry"}`;
     const body = [
-      "Hello Technomaze Technologies Team,",
-      "",
-      "I would like to request a consultation for the following service:",
-      "",
-      `Selected Service: ${inquiryService}`,
-      "",
-      "Client Details",
-      `Full Name: ${senderName}`,
-      `Email Address: ${senderEmail}`,
-      `Phone Number: ${senderPhone || "Not provided"}`,
+      `Name: ${formData.get("name") || ""}`,
+      `Email: ${formData.get("email") || ""}`,
+      `Phone: ${formData.get("phone") || ""}`,
+      `Service: ${formData.get("service") || ""}`,
       "",
       "Project Details:",
-      projectMessage,
-      "",
-      "Preferred Next Step:",
-      "Please contact me so we can discuss the best solution, timeline, and quotation.",
-      "",
-      "Kind regards,",
-      senderName,
+      `${formData.get("message") || ""}`,
     ].join("\n");
 
     window.location.href = buildMailtoLink(subject, body);
     statusMessage.textContent =
-      `Your email draft has been prepared for ${COMPANY.displayEmail} with the inquiry details.`;
+      "Your email draft has been prepared for technomazetech@gmail.com with the inquiry details.";
   });
 }
 
@@ -550,15 +572,7 @@ if (newsletterForm) {
     }
     openBrochureDownload();
     const subject = "Brochure Subscription Request";
-    const body = [
-      "Hello Technomaze Technologies Team,",
-      "",
-      "Please add this email address to the Technomaze Technologies updates list.",
-      "",
-      `Subscriber Email: ${email}`,
-      "",
-      "The brochure PDF download was also requested from the website.",
-    ].join("\n");
+    const body = `Please add this subscriber and share the Technomaze Technologies brochure.\n\nSubscriber Email: ${email}`;
     window.location.href = buildMailtoLink(subject, body);
   });
 }
