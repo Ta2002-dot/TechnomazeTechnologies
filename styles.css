@@ -6132,3 +6132,8 @@ body.landing-design.home-page .hero-status-card strong {
     display: none !important;
   }
 }
+
+/* Remove the crowded floating card from the hero so text never sits behind controls. */
+body.landing-design.home-page .hero-status-card {
+  display: none !important;
+}
