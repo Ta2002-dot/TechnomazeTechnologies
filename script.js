@@ -114,7 +114,8 @@ function buildMailtoLink(subject, body) {
 const THEME_STORAGE_KEY = "tm-theme";
 
 function getStoredTheme() {
-  const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+  let storedTheme;
+  try { storedTheme = localStorage.getItem(THEME_STORAGE_KEY); } catch { return null; }
   return storedTheme === "dark" || storedTheme === "light" ? storedTheme : null;
 }
 
@@ -135,14 +136,15 @@ function updateThemeToggles(theme) {
 function applyTheme(theme = getPreferredTheme()) {
   const nextTheme = theme === "dark" ? "dark" : "light";
   document.body.dataset.theme = nextTheme;
-  localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+  try { localStorage.setItem(THEME_STORAGE_KEY, nextTheme); } catch {}
   updateThemeToggles(nextTheme);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   applyTheme();
+  document.body.classList.add("js-ready");
   createScrollProgress();
-  createPointerTracer();
+  initializeRobotMotion();
   createCookieConsent();
 
   document.querySelectorAll(".theme-toggle").forEach((button) => {
@@ -169,99 +171,12 @@ if (siteHeader && !document.querySelector(".site-topbar")) {
   siteHeader.parentNode.insertBefore(topbar, siteHeader);
 }
 
-function socialIconMarkup(type) {
-  const icons = {
-    facebook:
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.9l.43-3.4H13.5V8.43c0-.99.27-1.67 1.69-1.67H17V3.72c-.32-.04-1.41-.14-2.68-.14-2.66 0-4.48 1.62-4.48 4.6v2.42H7v3.4h2.84V22h3.66Z"/></svg>',
-    instagram:
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>',
-    whatsapp:
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.52 3.48A11.87 11.87 0 0 0 12.07 0C5.5 0 .16 5.35.16 11.93c0 2.1.55 4.14 1.59 5.95L0 24l6.29-1.65a11.9 11.9 0 0 0 5.78 1.48h.01c6.57 0 11.92-5.35 11.92-11.93 0-3.18-1.24-6.17-3.48-8.42Zm-8.45 18.3h-.01a9.87 9.87 0 0 1-5.02-1.37l-.36-.21-3.73.98.99-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.52 4.36-9.89 9.89-9.89 2.63 0 5.11 1.02 6.97 2.88a9.84 9.84 0 0 1 2.88 6.99c0 5.52-4.36 9.89-9.85 9.89Z"/></svg>',
-  };
-  return icons[type] || "";
-}
-
-const siteFooter = document.querySelector(".footer");
-
-if (siteFooter) {
-  siteFooter.innerHTML = `
-    <div class="container footer-panel">
-      <div class="footer-newsletter">
-        <div class="footer-newsletter-copy">
-          <p class="eyebrow">Newsletter</p>
-          <h2>Stay updated with Technomaze Technologies.</h2>
-          <p>
-            Subscribe for service updates, project highlights, technology insights, and important
-            announcements from our team.
-          </p>
-        </div>
-        <form class="footer-newsletter-form" data-newsletter-form>
-          <input type="email" name="newsletter_email" placeholder="Enter your email address" aria-label="Email address" required />
-          <button class="button" type="submit">Subscribe</button>
-        </form>
-      </div>
-    </div>
-    <div class="container footer-wrap footer-grid">
-      <div class="footer-brand">
-        <div class="brand footer-branding" style="margin-bottom: 0.8rem;">
-          <img src="assets/technomaze-logo-wide.png" alt="Technomaze Technologies logo" />
-          <div class="brand-text">
-            <strong>Technomaze Technologies</strong>
-            <span>Connecting the world one innovation at a time</span>
-          </div>
-        </div>
-        <p class="footer-tagline">
-          Innovative digital systems, modern software, and dependable IT services for businesses,
-          startups, schools, organizations, and enterprises ready to compete in a connected world.
-        </p>
-        <div class="social-links">
-          <a class="social-icon-link" href="${COMPANY.facebook}" target="_blank" rel="noreferrer" aria-label="Facebook">${socialIconMarkup("facebook")}</a>
-          <a class="social-icon-link" href="${COMPANY.instagram}" target="_blank" rel="noreferrer" aria-label="Instagram">${socialIconMarkup("instagram")}</a>
-          <a class="social-icon-link" href="${COMPANY.whatsapp}" target="_blank" rel="noreferrer" aria-label="WhatsApp">${socialIconMarkup("whatsapp")}</a>
-        </div>
-      </div>
-      <div class="footer-column">
-        <h3>Quick Links</h3>
-        <div class="footer-links footer-stack">
-          <a href="index.html">Home</a>
-          <a href="about.html">About</a>
-          <a href="services.html">Services</a>
-          <a href="portfolio.html">Portfolio</a>
-          <a href="blog.html">Insights</a>
-          <a href="contact.html">Contact</a>
-        </div>
-      </div>
-      <div class="footer-column">
-        <h3>Services</h3>
-        <div class="footer-links footer-stack">
-          <a href="services.html">Web Development</a>
-          <a href="services.html">Custom Software</a>
-          <a href="services.html">Mobile Apps</a>
-          <a href="services.html">IT Consulting</a>
-          <a href="services.html">Cloud Solutions</a>
-          <a href="services.html">Cybersecurity</a>
-        </div>
-      </div>
-      <div class="footer-column">
-        <h3>Brochure</h3>
-        <p class="footer-tagline">Download the Technomaze Technologies brochure with company overview, services, visuals, and contact details.</p>
-        <a class="button" href="${COMPANY.brochure}" download>Download Brochure</a>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>&copy; ${new Date().getFullYear()} Technomaze Technologies. All Rights Reserved.</p>
-      <nav class="footer-legal-links" aria-label="Legal links">
-        <a href="terms.html">Terms &amp; Conditions</a>
-        <a href="privacy.html">Privacy Policy</a>
-      </nav>
-    </div>
-  `;
-}
-
 const COOKIE_STORAGE_KEY = "tm-cookie-consent";
 
 function createCookieConsent() {
-  if (localStorage.getItem(COOKIE_STORAGE_KEY) || document.querySelector(".cookie-consent")) {
+  let consentSaved = false;
+  try { consentSaved = Boolean(localStorage.getItem(COOKIE_STORAGE_KEY)); } catch {}
+  if (consentSaved || document.querySelector(".cookie-consent")) {
     return;
   }
 
@@ -291,7 +206,7 @@ function createCookieConsent() {
 
   consent.querySelectorAll(".cookie-choice").forEach((button) => {
     button.addEventListener("click", () => {
-      localStorage.setItem(COOKIE_STORAGE_KEY, button.dataset.cookieChoice || "accepted");
+      try { localStorage.setItem(COOKIE_STORAGE_KEY, button.dataset.cookieChoice || "accepted"); } catch {}
       consent.classList.remove("is-visible");
       window.setTimeout(() => consent.remove(), 360);
     });
@@ -322,65 +237,46 @@ function createScrollProgress() {
   updateHeaderScrollState();
 }
 
-function createPointerTracer() {
-  const canUseTracer =
-    window.matchMedia("(pointer: fine)").matches &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (!canUseTracer || document.querySelector(".pointer-tracer")) {
-    return;
-  }
-
-  const tracer = document.createElement("div");
-  tracer.className = "pointer-tracer";
-  tracer.setAttribute("aria-hidden", "true");
-  tracer.innerHTML = `
-    <span class="pointer-core"></span>
-    ${Array.from({ length: 7 }, () => '<span class="pointer-trail"></span>').join("")}
-  `;
-  document.body.appendChild(tracer);
-
-  const core = tracer.querySelector(".pointer-core");
-  const trails = Array.from(tracer.querySelectorAll(".pointer-trail"));
-  const points = trails.map(() => ({ x: window.innerWidth / 2, y: window.innerHeight / 2 }));
-  const target = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-  let rafId = 0;
-
-  function renderTracer() {
-    points.forEach((point, index) => {
-      const previous = index === 0 ? target : points[index - 1];
-      const speed = 0.24 - index * 0.018;
-      point.x += (previous.x - point.x) * speed;
-      point.y += (previous.y - point.y) * speed;
-      trails[index].style.transform = `translate3d(${point.x}px, ${point.y}px, 0)`;
+function initializeRobotMotion() {
+  const stage = document.querySelector(".robot-stage");
+  if (!stage) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const pupils = [...stage.querySelectorAll("[data-pupil]")];
+  let target = null, frame = 0;
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  function render() {
+    frame = 0;
+    if (reduced.matches) {
+      stage.style.setProperty("--scroll", "0");
+      pupils.forEach(pupil => { pupil.style.setProperty("--eye-x","0px"); pupil.style.setProperty("--eye-y","0px"); });
+      return;
+    }
+    const hero = stage.closest(".tm-hero");
+    const rect = hero.getBoundingClientRect();
+    const progress = clamp(-rect.top / Math.max(rect.height,1),0,1);
+    stage.style.setProperty("--scroll", progress.toFixed(3));
+    pupils.forEach(pupil => {
+      const eye = pupil.closest("[data-eye]");
+      const eyeBounds = eye.getBoundingClientRect();
+      const dx = target ? target.x - (eyeBounds.left + eyeBounds.width/2) : 0;
+      const dy = target ? target.y - (eyeBounds.top + eyeBounds.height/2) : 0;
+      const magnitude = Math.hypot(dx,dy);
+      const distance = Math.min(8, magnitude/15);
+      pupil.style.setProperty("--eye-x", (magnitude ? dx/magnitude*distance : 0).toFixed(2)+"px");
+      pupil.style.setProperty("--eye-y", (magnitude ? dy/magnitude*distance : 0).toFixed(2)+"px");
     });
-
-    core.style.transform = `translate3d(${target.x}px, ${target.y}px, 0)`;
-    rafId = requestAnimationFrame(renderTracer);
   }
-
-  window.addEventListener(
-    "pointermove",
-    (event) => {
-      if (event.pointerType && event.pointerType !== "mouse") {
-        return;
-      }
-
-      target.x = event.clientX;
-      target.y = event.clientY;
-      tracer.classList.add("is-active");
-
-      if (!rafId) {
-        rafId = requestAnimationFrame(renderTracer);
-      }
-    },
-    { passive: true }
-  );
-
-  window.addEventListener("pointerdown", () => tracer.classList.add("is-pressing"), { passive: true });
-  window.addEventListener("pointerup", () => tracer.classList.remove("is-pressing"), { passive: true });
-  document.addEventListener("mouseleave", () => tracer.classList.remove("is-active"));
-  document.addEventListener("mouseenter", () => tracer.classList.add("is-active"));
+  function queue() { if (!frame) frame=requestAnimationFrame(render); }
+  window.addEventListener("pointermove", event => {
+    if (event.pointerType === "touch") return;
+    target={x:event.clientX,y:event.clientY};queue();
+  },{passive:true});
+  document.addEventListener("pointerleave", () => { target=null;queue(); });
+  window.addEventListener("blur", () => { target=null;queue(); });
+  window.addEventListener("scroll",queue,{passive:true});
+  window.addEventListener("resize",queue,{passive:true});
+  reduced.addEventListener("change",queue);
+  queue();
 }
 
 const navToggle = document.querySelector(".nav-toggle");
@@ -549,25 +445,14 @@ if (newsletterForm) {
   });
 }
 
-const heroActionContainer = document.querySelector(".hero-actions");
-if (heroActionContainer && !heroActionContainer.querySelector("[data-brochure-button]")) {
-  const brochureButton = document.createElement("a");
-  brochureButton.className = "button-secondary";
-  brochureButton.href = COMPANY.brochure;
-  brochureButton.setAttribute("download", "");
-  brochureButton.setAttribute("data-brochure-button", "true");
-  brochureButton.textContent = "Download Brochure";
-  heroActionContainer.appendChild(brochureButton);
-}
-
 const chatbotMarkup = `
-  <button class="chatbot-toggle" type="button" aria-expanded="false" aria-controls="chatbot-panel">Chat</button>
+  <button class="chatbot-toggle" type="button" aria-expanded="false" aria-controls="chatbot-panel" aria-label="Open Technomaze Assistant"><span class="bot-avatar" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="3" y="7" width="26" height="22" rx="9" fill="#a9d6ff"/><path d="M16 7V3" stroke="#a4f05e" stroke-width="2.5" stroke-linecap="round"/><rect x="6" y="10" width="20" height="15" rx="6" fill="#0a243d"/><circle cx="12" cy="17" r="2.5" fill="#72e2f4"/><circle cx="20" cy="17" r="2.5" fill="#72e2f4"/><path d="M14 22h4" stroke="#72e2f4" stroke-width="1.5" stroke-linecap="round"/></svg></span>Ask us</button>
   <section class="chatbot-panel" id="chatbot-panel" hidden>
     <div class="chatbot-header">
       <strong>Technomaze Assistant</strong>
       <button class="chatbot-close" type="button" aria-label="Close chatbot">×</button>
     </div>
-    <div class="chatbot-messages">
+    <div class="chatbot-messages" role="log" aria-live="polite">
       <div class="chatbot-message bot">Hello. Ask me anything about Technomaze Technologies, our services, brochure, or contact details.</div>
     </div>
     <form class="chatbot-form">
@@ -591,6 +476,8 @@ const chatbotMessages = chatbot.querySelector(".chatbot-messages");
 function setChatbotOpen(open) {
   chatbotToggle.setAttribute("aria-expanded", String(open));
   chatbotPanel.hidden = !open;
+  chatbotToggle.setAttribute("aria-label", open ? "Close Technomaze Assistant" : "Open Technomaze Assistant");
+  if (open) chatbotForm.elements.chat_input.focus();
 }
 
 function addChatMessage(text, role) {
@@ -691,6 +578,12 @@ chatbotToggle.addEventListener("click", () => {
 
 chatbotClose.addEventListener("click", () => {
   setChatbotOpen(false);
+  chatbotToggle.focus();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !chatbotPanel.hidden) { setChatbotOpen(false);chatbotToggle.focus(); }
+  if (e.key === "Escape" && navLinks?.classList.contains("open")) { navLinks.classList.remove("open");navToggle.setAttribute("aria-expanded","false");navToggle.focus(); }
 });
 
 chatbotForm.addEventListener("submit", (event) => {
