@@ -38,15 +38,9 @@
       <div class="orb one"></div>
       <header class="site-header">
         <div class="container nav-wrap">
-          <a class="brand" href="index.html">
-            <img src="assets/technomaze-mark.png" alt="" width="45" height="45" />
-            <div class="brand-text">
-              <strong>Technomaze Technologies</strong>
-              <span>Connecting the world one innovation at a time</span>
-            </div>
-          </a>
+          <a class="brand floating-logo" href="index.html" aria-label="Technomaze Technologies home"><span class="premium-brand"><img src="assets/technomaze-logo-wide.png" alt="" width="1014" height="246" /></span></a>
           <button class="nav-toggle" type="button" aria-controls="main-navigation" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-          <nav class="nav-links" id="main-navigation" aria-label="Main navigation">
+          <nav class="nav-links glass-nav" id="main-navigation" aria-label="Main navigation"><span class="glass-active" aria-hidden="true"></span>
             <a href="index.html">Home</a>
             <a aria-current="page" class="active" href="about.html">About</a>
             <a href="services.html">Services</a>
@@ -55,14 +49,15 @@
             <a href="contact.html">Contact</a>
           </nav>
           <div class="nav-cta">
-            <a class="nav-project" href="contact.html">Let’s talk <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a>
-            <button class="theme-toggle header-icon" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+            <button class="theme-toggle header-icon" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
               <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
               <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
             </button>
+            <a class="nav-project" href="contact.html">Let’s talk <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a>
           </div>
         </div>
       </header>
+      <nav class="floating-bottom-nav glass-nav" aria-label="Quick navigation"><span class="glass-active" aria-hidden="true"></span><a href="index.html">Home</a><a href="about.html" class="active" aria-current="page">About</a><a href="services.html">Services</a><a href="portfolio.html">Work</a><a href="blog.html">Insights</a><a href="contact.html">Contact</a></nav>
 
       <main id="main-content">
         <section class="page-intro">
@@ -261,9 +256,9 @@
             Request updates and our company brochure via email.
           </p>
         </div>
-        <form class="footer-newsletter-form" data-newsletter-form>
-          <input type="email" name="newsletter_email" placeholder="Enter your email address" aria-label="Email address" required />
-          <button class="button" type="submit">Request updates</button>
+        <form class="footer-newsletter-form" data-newsletter-form method="post">
+          <input disabled type="email" name="newsletter_email" placeholder="Enter your email address" aria-label="Email address" required />
+          <button disabled class="button" type="submit">Request updates</button>
         </form>
       </div>
     </div>
@@ -306,6 +301,8 @@
           <a href="services.html#it-consulting">IT Consulting</a>
           <a href="services.html#cloud-solutions">Cloud Solutions</a>
           <a href="services.html#cybersecurity">Cybersecurity</a>
+          <a href="services.html#web-hosting">Web Hosting Packages</a>
+          <a href="services.html#ai-automation">AI &amp; Bot Integration</a>
         </div>
       </div>
       <div class="footer-column">
