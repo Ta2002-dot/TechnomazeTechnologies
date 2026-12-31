@@ -30,21 +30,23 @@
     />
     <link rel="icon" type="image/png" href="assets/technomaze-mark.png" />
     <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ta2002-dot.github.io/TechnomazeTechnologies/"}, {"@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://ta2002-dot.github.io/TechnomazeTechnologies/privacy.html"}]}</script>
   </head>
   <body class="landing-design">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="page-shell">
       <div class="orb one"></div>
       <header class="site-header">
         <div class="container nav-wrap">
           <a class="brand" href="index.html" aria-label="Technomaze Technologies home">
-            <img src="assets/technomaze-logo-wide.png" alt="Technomaze Technologies logo" />
+            <img src="assets/technomaze-mark.png" alt="" width="45" height="45" />
             <div class="brand-text">
               <strong>Technomaze Technologies</strong>
               <span>Connecting the world one innovation at a time</span>
             </div>
           </a>
-          <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-          <nav class="nav-links" aria-label="Main navigation">
+          <button class="nav-toggle" type="button" aria-controls="main-navigation" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <nav class="nav-links" id="main-navigation" aria-label="Main navigation">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="services.html">Services</a>
@@ -53,6 +55,7 @@
             <a href="contact.html">Contact</a>
           </nav>
           <div class="nav-cta">
+            <a class="nav-project" href="contact.html">Let’s talk <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a>
             <button class="theme-toggle header-icon" type="button" aria-label="Switch to dark theme" aria-pressed="false">
               <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
               <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -61,12 +64,12 @@
         </div>
       </header>
 
-      <main>
+      <main id="main-content">
         <section class="page-intro legal-intro">
           <div class="container">
             <div class="page-intro-shell">
               <div class="page-intro-copy">
-                <div class="breadcrumbs">Home / Privacy Policy</div>
+                <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"> / </span>Privacy Policy</nav>
                 <h1 data-reveal>Privacy Policy</h1>
                 <p data-reveal>
                   This policy explains how Technomaze Technologies handles visitor information,
@@ -126,7 +129,78 @@
         </section>
       </main>
 
-      <footer class="footer"></footer>
+      <footer class="footer">
+    <div class="container footer-panel">
+      <div class="footer-newsletter">
+        <div class="footer-newsletter-copy">
+          <p class="eyebrow">Newsletter</p>
+          <h2>Stay updated with Technomaze Technologies.</h2>
+          <p>
+            Request updates and our company brochure via email.
+          </p>
+        </div>
+        <form class="footer-newsletter-form" data-newsletter-form>
+          <input type="email" name="newsletter_email" placeholder="Enter your email address" aria-label="Email address" required />
+          <button class="button" type="submit">Request updates</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer-wrap footer-grid">
+      <div class="footer-brand">
+        <div class="brand footer-branding" style="margin-bottom: 0.8rem;">
+          <img src="assets/technomaze-mark.png" alt="" width="45" height="45" />
+          <div class="brand-text">
+            <strong>Technomaze Technologies</strong>
+            <span>Connecting the world one innovation at a time</span>
+          </div>
+        </div>
+        <p class="footer-tagline">
+          Innovative digital systems, modern software, and dependable IT services for businesses,
+          startups, schools, organizations, and enterprises ready to compete in a connected world.
+        </p>
+        <div class="social-links">
+          <a class="social-icon-link" href="https://www.facebook.com/profile.php?id=100095517394911" target="_blank" rel="noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.9l.43-3.4H13.5V8.43c0-.99.27-1.67 1.69-1.67H17V3.72c-.32-.04-1.41-.14-2.68-.14-2.2 0-4.52 1.34-4.52 4.85v3H7v3.4h3.2V22z"/></svg></a>
+          <a class="social-icon-link" href="https://www.instagram.com/technomazetechnologies?igsh=MWt4MnBycWdrbWU2OQ==" target="_blank" rel="noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/></svg></a>
+          <a class="social-icon-link" href="https://wa.me/263713024678" target="_blank" rel="noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.1A9 9 0 1 0 12 3Z"/><path d="M8 8c-2 3 4 9 7 8l1.5-2-3-1.5-1 1c-2-1-3-2-4-4l1-1-1.5-2z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <div class="footer-links footer-stack">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="blog.html">Insights</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Services</h3>
+        <div class="footer-links footer-stack">
+          <a href="services.html#web-development">Web Development</a>
+          <a href="services.html#custom-software">Custom Software</a>
+          <a href="services.html#mobile-apps">Mobile Apps</a>
+          <a href="services.html#it-consulting">IT Consulting</a>
+          <a href="services.html#cloud-solutions">Cloud Solutions</a>
+          <a href="services.html#cybersecurity">Cybersecurity</a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Company brochure</h3>
+        <p class="footer-tagline">Download the Technomaze Technologies brochure with company overview, services, visuals, and contact details.</p>
+        <a class="button" href="assets/technomaze-brochure.pdf" download>Download Brochure</a>
+        <a class="card-link" href="brochure.html">View brochure online</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Technomaze Technologies. All Rights Reserved.</p>
+      <nav class="footer-legal-links" aria-label="Legal links">
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+      </footer>
     </div>
     <script src="script.js"></script>
   </body>

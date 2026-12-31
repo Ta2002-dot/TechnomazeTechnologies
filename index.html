@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Technomaze Technologies | Modern IT Services & Software Development</title>
+    <title>Technomaze Technologies | IT & Software Solutions in Zimbabwe</title>
     <meta
       name="description"
       content="Technomaze Technologies delivers modern websites, custom software, mobile apps, cloud solutions, cybersecurity, and IT consulting for ambitious organizations."
@@ -19,13 +19,13 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Technomaze Technologies" />
     <meta property="og:locale" content="en_ZW" />
-    <meta property="og:title" content="Technomaze Technologies | Modern IT Services & Software Development" />
+    <meta property="og:title" content="Technomaze Technologies | IT & Software Solutions in Zimbabwe" />
     <meta property="og:description" content="Technomaze Technologies delivers modern websites, custom software, mobile apps, cloud solutions, cybersecurity, and IT consulting for ambitious organizations." />
     <meta property="og:url" content="https://ta2002-dot.github.io/TechnomazeTechnologies/" />
     <meta property="og:image" content="https://ta2002-dot.github.io/TechnomazeTechnologies/assets/technomaze-logo-wide.png" />
     <meta property="og:image:alt" content="Technomaze Technologies logo" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Technomaze Technologies | Modern IT Services & Software Development" />
+    <meta name="twitter:title" content="Technomaze Technologies | IT & Software Solutions in Zimbabwe" />
     <meta name="twitter:description" content="Websites, custom software, mobile apps, IT consulting, cloud solutions, and cybersecurity services for growing organizations." />
     <meta name="twitter:image" content="https://ta2002-dot.github.io/TechnomazeTechnologies/assets/technomaze-logo-wide.png" />
     <script type="application/ld+json">
@@ -94,21 +94,22 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="landing-design home-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="page-shell">
       <div class="orb one"></div>
       <div class="orb two"></div>
       <header class="site-header">
         <div class="container nav-wrap">
           <a class="brand" href="index.html" aria-label="Technomaze Technologies home">
-            <img src="assets/technomaze-logo-wide.png" alt="Technomaze Technologies logo" />
+            <img src="assets/technomaze-mark.png" alt="" width="45" height="45" />
             <div class="brand-text">
               <strong>Technomaze Technologies</strong>
               <span>Connecting the world one innovation at a time</span>
             </div>
           </a>
-          <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-          <nav class="nav-links" aria-label="Main navigation">
-            <a class="active" href="index.html">Home</a>
+          <button class="nav-toggle" type="button" aria-controls="main-navigation" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <nav class="nav-links" id="main-navigation" aria-label="Main navigation">
+            <a aria-current="page" class="active" href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="services.html">Services</a>
             <a href="portfolio.html">Portfolio</a>
@@ -116,6 +117,7 @@
             <a href="contact.html">Contact</a>
           </nav>
           <div class="nav-cta">
+            <a class="nav-project" href="contact.html">Let’s talk <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a>
             <button class="theme-toggle header-icon" type="button" aria-label="Switch to dark theme" aria-pressed="false">
               <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
               <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -124,56 +126,163 @@
         </div>
       </header>
 
-      <main>
-        <section class="hero landing-hero">
-          <div class="container landing-hero-card">
-            <div class="landing-copy">
-              <h1>New era <span class="motion-word">technology</span> in your business</h1>
-              <p>
-                Transform your operations with modern websites, custom software, mobile apps,
-                cloud systems, cybersecurity, and IT consulting built for measurable growth.
-              </p>
+      <main id="main-content">
+        <section class="tm-hero" aria-labelledby="home-heading">
+          <div class="container tm-hero-inner">
+            <div class="tm-hero-copy">
+              <span class="hero-kicker"><span></span> Zimbabwe-based technology company</span>
+              <h1 id="home-heading">Technology that moves <em>business forward.</em></h1>
+              <p>We build websites, software and mobile apps that solve real business problems. From strategy to secure infrastructure, bring your next idea to life with Technomaze.</p>
               <div class="hero-actions">
-                <a class="button" href="contact.html">Start free</a>
-                <a class="button-secondary" href="services.html">Explore services</a>
+                <a class="button" href="contact.html">Start a project <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a>
+                <a class="button-secondary" href="#capabilities">Explore services <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14m-5-5 5 5 5-5"/></svg></span></a>
               </div>
-              <div class="landing-note">
-                <span aria-hidden="true">+</span>
-                <strong>Cutting-edge solutions tailored for your business.</strong>
-              </div>
+              <div class="hero-footnote"><span class="hero-marker">✳</span><span>Connecting the world<br><strong>one innovation at a time.</strong></span></div>
             </div>
-
-            <div class="landing-team" aria-hidden="true">
-              <img src="assets/technomaze-hero-team.png" alt="" />
-              <div class="tech-rock rock-one"></div>
-              <div class="tech-rock rock-two"></div>
-            </div>
-
-            <aside class="landing-side" aria-label="Technology service overview">
-              <div class="side-copy">
-                <p>
-                  Explore our comprehensive range of technology services, from consultation to
-                  deployment.
-                </p>
-                <span>+</span>
-                <a href="services.html">Learn more</a>
+            <div class="robot-stage" id="robot-stage" aria-hidden="true">
+              <div class="stage-grid"></div><div class="stage-halo"></div>
+              <svg class="stage-orbits" viewBox="0 0 580 560" fill="none"><ellipse cx="290" cy="290" rx="244" ry="209" stroke="#7cbbfa" stroke-opacity=".18" stroke-dasharray="3 9"/><circle cx="290" cy="270" r="176" stroke="#5da8ff" stroke-opacity=".14"/><path d="M60 350Q270 55 519 167M60 354Q315 510 519 167" stroke="#5da8ff" stroke-opacity=".15"/><circle cx="93" cy="320" r="5" fill="#70e2f1"/><circle cx="490" cy="181" r="4" fill="#a8ef64"/><circle cx="446" cy="438" r="3" fill="#5da8ff"/></svg>
+              <div class="robot-float">
+                <svg class="tm-robot" viewBox="0 0 440 480" xmlns="http://www.w3.org/2000/svg" fill="none">
+                  <defs>
+                    <linearGradient id="shell" x1="90" y1="35" x2="318" y2="382" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".31" stop-color="#c6deff"/><stop offset=".64" stop-color="#6991bd"/><stop offset="1" stop-color="#36557e"/></linearGradient>
+                    <linearGradient id="edge" x1="70" y1="40" x2="360" y2="320" gradientUnits="userSpaceOnUse"><stop stop-color="#99d6f8"/><stop offset=".52" stop-color="#294f8c"/><stop offset="1" stop-color="#131f4b"/></linearGradient>
+                    <linearGradient id="face" x1="114" y1="85" x2="298" y2="240" gradientUnits="userSpaceOnUse"><stop stop-color="#17365b"/><stop offset=".6" stop-color="#071627"/><stop offset="1" stop-color="#081b45"/></linearGradient>
+                    <linearGradient id="core" x1="147" y1="275" x2="280" y2="390" gradientUnits="userSpaceOnUse"><stop stop-color="#132d52"/><stop offset="1" stop-color="#081527"/></linearGradient>
+                    <linearGradient id="shine" x1="118" y1="76" x2="316" y2="171" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                    <linearGradient id="energy" x1="120" y1="0" x2="320" y2="400" gradientUnits="userSpaceOnUse"><stop stop-color="#71e8fb"/><stop offset=".6" stop-color="#5da8ff"/><stop offset="1" stop-color="#88ed53"/></linearGradient>
+                    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                    <filter id="soft-shadow" x="-40%" y="-35%" width="180%" height="180%"><feDropShadow dx="0" dy="16" stdDeviation="15" flood-color="#000c2c" flood-opacity=".45"/></filter>
+                    <radialGradient id="pupil"><stop stop-color="#fff"/><stop offset=".34" stop-color="#c8ffff"/><stop offset="1" stop-color="#50d9f5"/></radialGradient>
+                  </defs>
+                  <ellipse cx="220" cy="447" rx="117" ry="16" fill="#061128" opacity=".54"/>
+                  <g class="robot-body" filter="url(#soft-shadow)">
+                    <path d="M170 389l-14 29q-4 15 17 17h31l7-43" fill="url(#edge)" stroke="#92b5df" stroke-width="2"/>
+                    <path d="M229 392l7 43h31q21-2 17-17l-14-29" fill="url(#edge)" stroke="#92b5df" stroke-width="2"/>
+                    <g class="robot-arm robot-arm-left">
+                      <circle cx="126" cy="301" r="24" fill="#1c365d" stroke="#8ebeff" stroke-width="3"/>
+                      <path d="M109 296Q91 309 87 337l-5 30q-2 19 18 23 18 1 24-17l9-46q4-23-12-31z" fill="url(#shell)" stroke="#92b5df" stroke-width="2"/>
+                      <path d="M87 356l35 7" stroke="#325a8b" stroke-width="4"/><path d="M91 371q9 11 22 3" stroke="#72e3f4" stroke-width="3" stroke-linecap="round"/>
+                    </g>
+                    <g class="robot-arm robot-arm-right">
+                      <circle cx="314" cy="301" r="24" fill="#1c365d" stroke="#8ebeff" stroke-width="3"/>
+                      <path d="M323 296q19 8 23 36l12 19q11 18-7 29-15 8-27-8l-24-45q-5-22 11-31z" fill="url(#shell)" stroke="#92b5df" stroke-width="2"/>
+                      <path d="M327 355l27-16" stroke="#325a8b" stroke-width="4"/><path d="M338 367q12 6 17-7" stroke="#72e3f4" stroke-width="3" stroke-linecap="round"/>
+                    </g>
+                    <path d="M181 249h78l-6 27h-66z" fill="url(#core)" stroke="#507dae" stroke-width="2"/>
+                    <rect x="151" y="268" width="138" height="134" rx="48" fill="url(#shell)" stroke="#d5ecfb" stroke-width="2"/>
+                    <rect x="168" y="286" width="104" height="92" rx="30" fill="url(#core)" stroke="#5e8fc5" stroke-width="2"/>
+                    <path d="M182 299q15-10 31-10h29" stroke="#9bdcf2" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="220" cy="332" r="29" fill="#0f2747" stroke="#497ab4" stroke-width="2"/>
+                    <circle cx="220" cy="332" r="24" stroke="url(#energy)" stroke-width="2" stroke-dasharray="4 5"/>
+                    <image href="assets/technomaze-mark.png" x="202" y="314" width="36" height="36"/>
+                    <path d="M201 391h38" stroke="#80f5b4" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/>
+                  </g>
+                  <g class="robot-head" filter="url(#soft-shadow)">
+                    <path d="M217 61V35" stroke="#72b6e7" stroke-width="7" stroke-linecap="round"/>
+                    <circle cx="217" cy="31" r="10" fill="#a6ef76" stroke="#e7ffcc" stroke-width="3" filter="url(#glow)"/>
+                    <rect x="74" y="115" width="55" height="95" rx="24" fill="url(#edge)" stroke="#87b5dc" stroke-width="2"/>
+                    <rect x="311" y="115" width="55" height="95" rx="24" fill="url(#edge)" stroke="#87b5dc" stroke-width="2"/>
+                    <path d="M87 145v35m266-35v35" stroke="#73e7fb" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
+                    <rect x="94" y="57" width="252" height="204" rx="77" fill="url(#shell)" stroke="#d8edff" stroke-width="2"/>
+                    <path d="M139 73Q202 42 286 75" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+                    <rect x="109" y="83" width="222" height="150" rx="58" fill="url(#edge)" stroke="#527ba6" stroke-width="2"/>
+                    <rect x="119" y="92" width="202" height="132" rx="48" fill="url(#face)" stroke="#3b78a4" stroke-width="2"/>
+                    <path d="M135 125Q167 102 206 105h77q17 0 26 18" stroke="url(#shine)" stroke-width="9" stroke-linecap="round"/>
+                    <g class="robot-eye" data-eye cx="171" cy="157">
+                      <rect x="144" y="129" width="54" height="54" rx="27" fill="#133d5c" stroke="#5da8ff" stroke-opacity=".65" stroke-width="2"/>
+                      <g class="robot-pupil" data-pupil><circle cx="171" cy="156" r="18" fill="#3abcff" opacity=".3" filter="url(#glow)"/><circle cx="171" cy="156" r="13" fill="url(#pupil)" filter="url(#glow)"/><circle cx="168" cy="152" r="4" fill="#fff"/></g>
+                    </g>
+                    <g class="robot-eye" data-eye cx="269" cy="157">
+                      <rect x="242" y="129" width="54" height="54" rx="27" fill="#133d5c" stroke="#5da8ff" stroke-opacity=".65" stroke-width="2"/>
+                      <g class="robot-pupil" data-pupil><circle cx="269" cy="156" r="18" fill="#3abcff" opacity=".3" filter="url(#glow)"/><circle cx="269" cy="156" r="13" fill="url(#pupil)" filter="url(#glow)"/><circle cx="266" cy="152" r="4" fill="#fff"/></g>
+                    </g>
+                    <path d="M205 199q15 11 30 0" stroke="#76dff0" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+                    <path d="M198 247h44" stroke="#6c91b6" stroke-width="3" stroke-linecap="round"/>
+                  </g>
+                </svg>
               </div>
-              <figure class="side-image">
-                <img src="assets/wallpaper.jpg" alt="Abstract technology landscape" />
-              </figure>
-              <article class="lime-card">
-                <div class="lime-meta">
-                  <span>Speed</span>
-                  <span>Result</span>
+              <div class="stage-chip chip-code"><span class="chip-icon">&lt;/&gt;</span><div><strong>Build</strong><small>Design &amp; engineering</small></div></div>
+              <div class="stage-chip chip-security"><span class="chip-icon">✳</span><div><strong>Secure</strong><small>Systems that scale</small></div></div>
+              <div class="stage-bottom"><span><i></i> TECHNOLOGY IN MOTION</span><span>TM / 01</span></div>
+            </div>
+          </div>
+          <a class="scroll-cue" href="#capabilities"><span></span> Scroll to explore</a>
+        </section>
+        <section class="proof-strip" aria-label="What we do"><div class="container proof-grid">
+          <div><strong>01</strong><span>From idea to<br>implementation</span></div>
+          <div><strong>06</strong><span>Core technology<br>capabilities</span></div>
+          <div><strong>03</strong><span>Discovery • Build<br>Launch &amp; support</span></div>
+          <div><strong>ZW</strong><span>Local insight.<br>Global ambition.</span></div>
+        </div></section>
+        <section class="section capabilities" id="capabilities">
+          <div class="container">
+            <div class="section-heading compact" data-reveal>
+              <span class="eyebrow">Key Services</span>
+              <h2>Six disciplines. One connected vision.</h2>
+            </div>
+            <div class="grid-3" data-reveal>
+              <article class="service-card">
+                <div class="service-media">
+                  <img src="assets/service-web-development.svg" loading="lazy" decoding="async" alt="Web application development visual" />
                 </div>
-                <h2>Thrive with Technomaze solutions in your business</h2>
-                <p>
-                  Discover how practical digital systems, clean engineering, and reliable support
-                  improve efficiency and growth.
-                </p>
-                <a href="contact.html">Discover</a>
+                <div class="icon-badge">01</div>
+                <span class="card-kicker">Web Development</span>
+                <h3>Responsive websites with modern brand presence</h3>
+                <p>SEO-ready websites built to perform beautifully across desktop, tablet, and mobile experiences.</p>
+              <a class="card-link" href="services.html#web-development">Explore service <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a>
               </article>
-            </aside>
+              <article class="service-card">
+                <div class="service-media">
+                  <img src="assets/service-custom-software.svg" loading="lazy" decoding="async" alt="Custom software development visual" />
+                </div>
+                <div class="icon-badge">02</div>
+                <span class="card-kicker">Custom Software</span>
+                <h3>Business systems tailored to your workflow</h3>
+                <p>Custom software for schools, inventory, accounting, automation, and data-driven operations.</p>
+              <a class="card-link" href="services.html#custom-software">Explore service <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a>
+              </article>
+              <article class="service-card">
+                <div class="service-media">
+                  <img src="assets/service-mobile-apps.svg" loading="lazy" decoding="async" alt="Mobile app development visual" />
+                </div>
+                <div class="icon-badge">03</div>
+                <span class="card-kicker">Mobile Applications</span>
+                <h3>High-performance apps for Android and iOS</h3>
+                <p>Intuitive mobile products that connect businesses to users through secure and scalable experiences.</p>
+              <a class="card-link" href="services.html#mobile-apps">Explore service <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a>
+              </article>
+              <article class="service-card">
+                <div class="service-media">
+                  <img src="assets/service-it-consulting.svg" loading="lazy" decoding="async" alt="IT consulting and strategy visual" />
+                </div>
+                <div class="icon-badge">04</div>
+                <span class="card-kicker">IT Consulting</span>
+                <h3>Professional guidance for smart technology decisions</h3>
+                <p>Strategic consulting that aligns infrastructure, digital tools, and operational goals.</p>
+              <a class="card-link" href="services.html#it-consulting">Explore service <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a>
+              </article>
+              <article class="service-card">
+                <div class="service-media">
+                  <img src="assets/service-cloud-solutions.svg" loading="lazy" decoding="async" alt="Cloud solutions and deployment visual" />
+                </div>
+                <div class="icon-badge">05</div>
+                <span class="card-kicker">Cloud Solutions</span>
+                <h3>Deployment, hosting, and growth-ready scalability</h3>
+                <p>Reliable cloud architecture and deployment paths that support uptime, flexibility, and expansion.</p>
+              <a class="card-link" href="services.html#cloud-solutions">Explore service <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a>
+              </article>
+              <article class="service-card">
+                <div class="service-media">
+                  <img src="assets/service-cybersecurity.svg" loading="lazy" decoding="async" alt="Cybersecurity protection visual" />
+                </div>
+                <div class="icon-badge">06</div>
+                <span class="card-kicker">Cybersecurity</span>
+                <h3>Protection for digital assets and infrastructure</h3>
+                <p>Security assessments and defensive measures that strengthen trust and business continuity.</p>
+              <a class="card-link" href="services.html#cybersecurity">Explore service <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a>
+              </article>
+            </div>
           </div>
         </section>
 
@@ -181,48 +290,17 @@
           <div class="container landing-about-panel">
             <div class="about-label">
               <span class="about-icon">+</span>
-              <h2>Who Technomaze actually are</h2>
-              <a href="about.html">Online consult</a>
+              <h2>Your technology partner, from idea to impact</h2>
+              <a href="about.html">Get to know us</a>
             </div>
             <figure class="about-portrait">
-              <img src="assets/IT consulting.jpg" alt="Technology consultant portrait" />
+              <img src="assets/IT consulting.jpg" loading="lazy" decoding="async" alt="Technology consultant portrait" />
             </figure>
             <p>
               Our solutions are crafted to enhance operational efficiency, improve digital
               experience, and achieve sustainable growth in a rapidly evolving technology landscape.
             </p>
             <div class="about-rock" aria-hidden="true"></div>
-          </div>
-        </section>
-
-        <section class="section home-impact-section">
-          <div class="container home-impact-panel">
-            <div class="home-impact-intro" data-reveal>
-              <span class="eyebrow">Operational Impact</span>
-              <h2>Built to move businesses from idea to measurable delivery</h2>
-              <p>
-                Technomaze combines product thinking, disciplined engineering, and implementation
-                support so your technology investment translates into real operating value.
-              </p>
-            </div>
-            <div class="home-impact-grid" data-reveal>
-              <article class="home-impact-item">
-                <strong>99.9%</strong>
-                <span>Service uptime architecture</span>
-              </article>
-              <article class="home-impact-item">
-                <strong>6 Core</strong>
-                <span>Digital capability domains</span>
-              </article>
-              <article class="home-impact-item">
-                <strong>24/7</strong>
-                <span>Monitoring and support readiness</span>
-              </article>
-              <article class="home-impact-item">
-                <strong>End-to-End</strong>
-                <span>From strategy through deployment</span>
-              </article>
-            </div>
           </div>
         </section>
 
@@ -260,73 +338,8 @@
               </ul>
             </div>
             <figure class="home-delivery-visual" data-reveal>
-              <img src="assets/Network Infrastructure Setup.jpeg" alt="Technomaze delivery and infrastructure operations" />
+              <img src="assets/Network Infrastructure Setup.jpeg" loading="lazy" decoding="async" alt="Technomaze delivery and infrastructure operations" />
             </figure>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="container">
-            <div class="section-heading compact" data-reveal>
-              <span class="eyebrow">Key Services</span>
-              <h2>Technology capabilities designed for results</h2>
-            </div>
-            <div class="grid-3" data-reveal>
-              <article class="service-card">
-                <div class="service-media">
-                  <img src="assets/service-web-development.svg" alt="Web application development visual" />
-                </div>
-                <div class="icon-badge">01</div>
-                <span class="card-kicker">Web Development</span>
-                <h3>Responsive websites with modern brand presence</h3>
-                <p>SEO-ready websites built to perform beautifully across desktop, tablet, and mobile experiences.</p>
-              </article>
-              <article class="service-card">
-                <div class="service-media">
-                  <img src="assets/service-custom-software.svg" alt="Custom software development visual" />
-                </div>
-                <div class="icon-badge">02</div>
-                <span class="card-kicker">Custom Software</span>
-                <h3>Business systems tailored to your workflow</h3>
-                <p>Custom software for schools, inventory, accounting, automation, and data-driven operations.</p>
-              </article>
-              <article class="service-card">
-                <div class="service-media">
-                  <img src="assets/service-mobile-apps.svg" alt="Mobile app development visual" />
-                </div>
-                <div class="icon-badge">03</div>
-                <span class="card-kicker">Mobile Applications</span>
-                <h3>High-performance apps for Android and iOS</h3>
-                <p>Intuitive mobile products that connect businesses to users through secure and scalable experiences.</p>
-              </article>
-              <article class="service-card">
-                <div class="service-media">
-                  <img src="assets/service-it-consulting.svg" alt="IT consulting and strategy visual" />
-                </div>
-                <div class="icon-badge">04</div>
-                <span class="card-kicker">IT Consulting</span>
-                <h3>Professional guidance for smart technology decisions</h3>
-                <p>Strategic consulting that aligns infrastructure, digital tools, and operational goals.</p>
-              </article>
-              <article class="service-card">
-                <div class="service-media">
-                  <img src="assets/service-cloud-solutions.svg" alt="Cloud solutions and deployment visual" />
-                </div>
-                <div class="icon-badge">05</div>
-                <span class="card-kicker">Cloud Solutions</span>
-                <h3>Deployment, hosting, and growth-ready scalability</h3>
-                <p>Reliable cloud architecture and deployment paths that support uptime, flexibility, and expansion.</p>
-              </article>
-              <article class="service-card">
-                <div class="service-media">
-                  <img src="assets/service-cybersecurity.svg" alt="Cybersecurity protection visual" />
-                </div>
-                <div class="icon-badge">06</div>
-                <span class="card-kicker">Cybersecurity</span>
-                <h3>Protection for digital assets and infrastructure</h3>
-                <p>Security assessments and defensive measures that strengthen trust and business continuity.</p>
-              </article>
-            </div>
           </div>
         </section>
 
@@ -339,21 +352,21 @@
             <div class="grid-3" data-reveal>
               <article class="feature-card">
                 <div class="feature-media">
-                  <img src="assets/IT consulting.jpg" alt="IT consulting and technology planning" />
+                  <img src="assets/IT consulting.jpg" loading="lazy" decoding="async" alt="IT consulting and technology planning" />
                 </div>
                 <h3>Modern UX and product thinking</h3>
                 <p>Every project is shaped around clarity, usability, performance, and conversion-focused design.</p>
               </article>
               <article class="feature-card">
                 <div class="feature-media">
-                  <img src="assets/tech desk.jpg" alt="Technology desk for secure and scalable systems" />
+                  <img src="assets/tech desk.jpg" loading="lazy" decoding="async" alt="Technology desk for secure and scalable systems" />
                 </div>
                 <h3>Secure and scalable architecture</h3>
                 <p>We plan for reliability, data integrity, future growth, and operational resilience from the start.</p>
               </article>
               <article class="feature-card">
                 <div class="feature-media">
-                  <img src="assets/work desk.jpg" alt="Business delivery and implementation workspace" />
+                  <img src="assets/work desk.jpg" loading="lazy" decoding="async" alt="Business delivery and implementation workspace" />
                 </div>
                 <h3>Business-centered implementation</h3>
                 <p>Solutions are designed to solve real workflow challenges, not just meet technical specifications.</p>
@@ -365,13 +378,13 @@
         <section class="section">
           <div class="container">
             <div class="section-heading compact" data-reveal>
-              <span class="eyebrow">Featured Projects</span>
-              <h2>Examples of systems built for growth and efficiency</h2>
+              <span class="eyebrow">Portfolio Concepts</span>
+              <h2>Explore what we can build together</h2>
             </div>
             <div class="grid-3" data-reveal>
               <article class="portfolio-card">
                 <div class="portfolio-photo">
-                  <img src="assets/tech desk.jpg" alt="Business website design concept" />
+                  <img src="assets/tech desk.jpg" loading="lazy" decoding="async" alt="Business website design concept" />
                 </div>
                 <span class="portfolio-tag">Business Websites</span>
                 <h3>Corporate presence platform</h3>
@@ -379,7 +392,7 @@
               </article>
               <article class="portfolio-card">
                 <div class="portfolio-photo">
-                  <img src="assets/custom software development.jpeg" alt="School management software interface" />
+                  <img src="assets/custom software development.jpeg" loading="lazy" decoding="async" alt="School management software interface" />
                 </div>
                 <span class="portfolio-tag">School Management</span>
                 <h3>Academic operations dashboard</h3>
@@ -387,7 +400,7 @@
               </article>
               <article class="portfolio-card">
                 <div class="portfolio-photo">
-                  <img src="assets/Network Infrastructure Setup.jpeg" alt="Inventory and infrastructure operations setup" />
+                  <img src="assets/Network Infrastructure Setup.jpeg" loading="lazy" decoding="async" alt="Inventory and infrastructure operations setup" />
                 </div>
                 <span class="portfolio-tag">Inventory Systems</span>
                 <h3>Operational control software</h3>
@@ -405,7 +418,7 @@
             <div class="info-card" data-reveal>
               <span class="eyebrow">Why Technomaze</span>
               <div class="feature-media" style="margin-top: 1rem;">
-                <img src="assets/IT consulting.jpg" alt="Strategic technology consulting workspace" />
+                <img src="assets/IT consulting.jpg" loading="lazy" decoding="async" alt="Strategic technology consulting workspace" />
               </div>
               <h3 style="font-size: 2rem; margin-top: 1rem;">A technology partner focused on long-term impact</h3>
               <p>
@@ -421,7 +434,7 @@
             <div class="testimonial-card" data-reveal>
               <span class="eyebrow">Next Step</span>
               <div class="feature-media" style="margin-top: 1rem;">
-                <img src="assets/work desk.jpg" alt="Ready-to-build digital delivery workspace" />
+                <img src="assets/work desk.jpg" loading="lazy" decoding="async" alt="Ready-to-build digital delivery workspace" />
               </div>
               <h3 style="font-size: 2rem; margin-top: 1rem;">Ready to transform your digital operations?</h3>
               <p>
@@ -438,46 +451,76 @@
       </main>
 
       <footer class="footer">
-        <div class="container footer-wrap">
-          <div>
-            <div class="brand" style="margin-bottom: 0.8rem;">
-              <img src="assets/technomaze-logo-wide.png" alt="Technomaze Technologies logo" />
-              <div class="brand-text">
-                <strong>Technomaze Technologies</strong>
-                <span>Connecting the world one innovation at a time</span>
-              </div>
-            </div>
-            <p style="margin: 0; color: var(--muted);">
-              Sleek digital systems, software, and consulting for organizations ready to lead in a connected world.
-            </p>
-          </div>
-          <div>
-            <div class="footer-links">
-              <a href="about.html">About</a>
-              <a href="services.html">Services</a>
-              <a href="portfolio.html">Portfolio</a>
-              <a href="blog.html">Insights</a>
-              <a href="contact.html">Contact</a>
-            </div>
-            <div class="social-links" style="margin-top: 1rem;">
-              <a class="social-icon-link" href="https://www.facebook.com/profile.php?id=100095517394911" target="_blank" rel="noreferrer" aria-label="Facebook">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-                  <path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.2-1.4 1.4-1.4H16V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.9V11H7.7v2.8h2.4V21h3.4Z"/>
-                </svg>
-              </a>
-              <a class="social-icon-link" href="https://www.instagram.com/technomazetechnologies?igsh=MWt4MnBycWdrbWU2OQ==" target="_blank" rel="noreferrer" aria-label="Instagram">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-                  <path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3Zm0 1.8a2.7 2.7 0 0 0-2.7 2.7v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7h-9Zm9.75 1.35a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8ZM12 7.4A4.6 4.6 0 1 1 7.4 12 4.6 4.6 0 0 1 12 7.4Zm0 1.8A2.8 2.8 0 1 0 14.8 12 2.8 2.8 0 0 0 12 9.2Z"/>
-                </svg>
-              </a>
-              <a class="social-icon-link" href="https://wa.me/263713024678" target="_blank" rel="noreferrer" aria-label="WhatsApp">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-                  <path d="M12 3.3a8.7 8.7 0 0 0-7.4 13.3L3.3 21l4.6-1.2A8.7 8.7 0 1 0 12 3.3Zm0 15.8a7 7 0 0 1-3.5-.9l-.3-.2-2.7.7.7-2.6-.2-.3A7 7 0 1 1 12 19.1Zm3.8-5.3c-.2-.1-1.2-.6-1.4-.7-.2-.1-.3-.1-.5.1l-.4.6c-.1.2-.3.2-.5.1a5.7 5.7 0 0 1-1.7-1 6.3 6.3 0 0 1-1.1-1.4c-.1-.2 0-.3.1-.5l.3-.4.2-.4a.5.5 0 0 0 0-.4l-.7-1.7c-.1-.2-.3-.2-.4-.2h-.4a.9.9 0 0 0-.6.3 2.6 2.6 0 0 0-.8 1.9 4.5 4.5 0 0 0 1 2.4 10.3 10.3 0 0 0 4 3.5 8.5 8.5 0 0 0 1.3.5 3.1 3.1 0 0 0 1.4.1 2.3 2.3 0 0 0 1.5-1.1 2 2 0 0 0 .1-1.1c-.1-.1-.3-.2-.5-.3Z"/>
-                </svg>
-              </a>
-            </div>
+    <div class="container footer-panel">
+      <div class="footer-newsletter">
+        <div class="footer-newsletter-copy">
+          <p class="eyebrow">Newsletter</p>
+          <h2>Stay updated with Technomaze Technologies.</h2>
+          <p>
+            Request updates and our company brochure via email.
+          </p>
+        </div>
+        <form class="footer-newsletter-form" data-newsletter-form>
+          <input type="email" name="newsletter_email" placeholder="Enter your email address" aria-label="Email address" required />
+          <button class="button" type="submit">Request updates</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer-wrap footer-grid">
+      <div class="footer-brand">
+        <div class="brand footer-branding" style="margin-bottom: 0.8rem;">
+          <img src="assets/technomaze-mark.png" alt="" width="45" height="45" />
+          <div class="brand-text">
+            <strong>Technomaze Technologies</strong>
+            <span>Connecting the world one innovation at a time</span>
           </div>
         </div>
+        <p class="footer-tagline">
+          Innovative digital systems, modern software, and dependable IT services for businesses,
+          startups, schools, organizations, and enterprises ready to compete in a connected world.
+        </p>
+        <div class="social-links">
+          <a class="social-icon-link" href="https://www.facebook.com/profile.php?id=100095517394911" target="_blank" rel="noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.9l.43-3.4H13.5V8.43c0-.99.27-1.67 1.69-1.67H17V3.72c-.32-.04-1.41-.14-2.68-.14-2.2 0-4.52 1.34-4.52 4.85v3H7v3.4h3.2V22z"/></svg></a>
+          <a class="social-icon-link" href="https://www.instagram.com/technomazetechnologies?igsh=MWt4MnBycWdrbWU2OQ==" target="_blank" rel="noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/></svg></a>
+          <a class="social-icon-link" href="https://wa.me/263713024678" target="_blank" rel="noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.1A9 9 0 1 0 12 3Z"/><path d="M8 8c-2 3 4 9 7 8l1.5-2-3-1.5-1 1c-2-1-3-2-4-4l1-1-1.5-2z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <div class="footer-links footer-stack">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="blog.html">Insights</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Services</h3>
+        <div class="footer-links footer-stack">
+          <a href="services.html#web-development">Web Development</a>
+          <a href="services.html#custom-software">Custom Software</a>
+          <a href="services.html#mobile-apps">Mobile Apps</a>
+          <a href="services.html#it-consulting">IT Consulting</a>
+          <a href="services.html#cloud-solutions">Cloud Solutions</a>
+          <a href="services.html#cybersecurity">Cybersecurity</a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Company brochure</h3>
+        <p class="footer-tagline">Download the Technomaze Technologies brochure with company overview, services, visuals, and contact details.</p>
+        <a class="button" href="assets/technomaze-brochure.pdf" download>Download Brochure</a>
+        <a class="card-link" href="brochure.html">View brochure online</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Technomaze Technologies. All Rights Reserved.</p>
+      <nav class="footer-legal-links" aria-label="Legal links">
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
       </footer>
     </div>
     <script src="script.js"></script>
